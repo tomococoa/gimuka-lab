@@ -116,7 +116,7 @@ pages.append(page("pack.html",
 <tr><td>措置実施記録台帳(いつ・誰に・何を周知/研修したか)</td><td>①〜⑩の証跡</td></tr></table>
 <h2>こんな方に</h2>
 <ul><li>10月の義務化に間に合わず、まだ何も整えていない</li><li>無料のひな形を集めたが、相談後の対応や記録の様式がない</li><li>行政から報告を求められたときに「やっている証拠」を残したい</li></ul>
-<div class="row"><a class="btn buy" data-booth href="#">BOOTHで購入する(4,980円)</a></div>
+<div class="row"><a class="btn buy" data-booth href="https://gyomu-tmpl-lab.booth.pm/items/9317655" rel="noopener">BOOTHで購入する(4,980円)</a></div>
 <p class="note">※ 書類はひな形です。自社の実態にあわせて調整し、必要に応じて社会保険労務士・弁護士にご確認ください。購入・決済はBOOTH(pixiv)上で行われます。</p>""", cta=False))
 
 pages.append(page("privacy.html", "プライバシーポリシー・運営者情報|義務化対応ラボ", "義務化対応ラボのプライバシーポリシーと運営者情報。",
