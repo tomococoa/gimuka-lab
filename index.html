@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>カスハラ対策義務化 無料診断と書類の自動作成|義務化対応ラボ</title>
+<meta name="description" content="2026年10月1日からカスハラ対策は従業員1人以上の全事業主の義務です。指針10項目の無料チェックと、基本方針・社内周知文・相談窓口のお知らせ・対応フローを業種別に自動作成。入力内容は外部に送信されません。">
+<link rel="canonical" href="https://tomococoa.github.io/gimuka-lab/">
+<meta property="og:title" content="カスハラ対策義務化 無料診断と書類の自動作成|義務化対応ラボ">
+<meta property="og:description" content="指針10項目の無料チェックと、方針・周知文・相談窓口・対応フローを業種別に自動作成。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"カスハラ対策の義務化はいつからですか?","acceptedAnswer":{"@type":"Answer","text":"改正労働施策総合推進法により、2026年10月1日から事業主の雇用管理上の措置義務となりました。"}},
+{"@type":"Question","name":"小さな会社や個人事業主も対象ですか?","acceptedAnswer":{"@type":"Answer","text":"労働者を1人でも雇用している事業主は、企業規模や業種を問わず対象です。パート・アルバイトも保護の対象です。"}},
+{"@type":"Question","name":"対応しないと罰則はありますか?","acceptedAnswer":{"@type":"Answer","text":"措置義務違反に直接の刑事罰はありませんが、助言・指導・勧告の対象となり、勧告に従わない場合は企業名が公表される可能性があります。報告をしない・虚偽の報告をした場合は20万円以下の過料の対象です。"}}]}</script>
+</head>
+<body>
+<header class="site"><div class="in"><a class="logo" href="./">義務化対応<span>ラボ</span></a><nav><a href="#diag">無料診断</a><a href="#gen">書類作成</a><a href="kasuhara-gimuka.html">義務化の解説</a><a href="gyoshu.html">業種別の対策</a><a href="pack.html">完全版パック</a></nav></div></header>
+<main>
+<section class="hero">
+<span class="badge">2026年10月1日から義務化済み</span>
+<h1>カスハラ対策、まだの会社は<br>今日5分で「最低限」を整えましょう</h1>
+<p>従業員を1人でも雇っていれば、規模・業種を問わず対象です。厚生労働省の指針10項目を無料でチェックし、方針・周知文・相談窓口のお知らせ・対応フローを業種別に自動作成できます。</p>
+<a class="btn white" href="#diag">無料で診断する(1分)</a>
+</section>
+
+<div class="grid">
+<div class="pill"><b>対象</b>労働者を1人でも雇用する全事業主</div>
+<div class="pill"><b>根拠</b>改正労働施策総合推進法(2025年6月公布)</div>
+<div class="pill"><b>未対応のリスク</b>助言・指導・勧告、従わない場合は企業名公表の可能性</div>
+</div>
+
+<section class="card" id="diag" style="margin-top:18px">
+<h2>STEP1 指針10項目 無料チェック</h2>
+<p class="note">すでに実施しているものにチェックを入れてください。</p>
+<div id="checks"></div>
+<div class="row"><button class="btn" onclick="diagnose()">診断する</button></div>
+<div id="diagResult"></div>
+</section>
+
+<section class="card" id="gen">
+<h2>STEP2 書類を自動作成(無料)</h2>
+<p class="note">入力はすべてお使いのブラウザ内だけで処理され、外部には送信・保存されません。空欄の項目は「〇〇」で出力されます。</p>
+<label class="f" for="co">会社名・事業所名</label><input type="text" id="co" placeholder="株式会社〇〇">
+<label class="f" for="ceo">代表者(役職・氏名)</label><input type="text" id="ceo" placeholder="代表取締役 〇〇 〇〇">
+<label class="f" for="ind">業種</label><select id="ind"></select>
+<label class="f" for="desk">相談窓口(部署・担当者)</label><input type="text" id="desk" placeholder="総務部 〇〇(内線〇〇)">
+<label class="f" for="deskTel">窓口の連絡先</label><input type="text" id="deskTel" placeholder="電話 / メールアドレス">
+<label class="f" for="date">制定日</label><input type="text" id="date" placeholder="例:2026年12月10日">
+<div class="row"><button class="btn" onclick="generate()">4種類の書類を作成</button></div>
+<div id="out" style="display:none;margin-top:16px">
+<div class="tabs" id="tabs"></div>
+<div class="doc" id="doc"></div>
+<div class="row no-print">
+<button class="btn ghost" onclick="copyDoc()">コピー</button>
+<button class="btn ghost" onclick="wordDoc(false)">この書類をWordで保存</button>
+<button class="btn" onclick="wordDoc(true)">4種類まとめてWordで保存</button>
+<button class="btn ghost" onclick="printDoc()">印刷・PDF</button>
+<span id="copied" class="note"></span>
+</div>
+<p class="note">※ 本ツールの書類はひな形です。実際の運用にあわせて調整し、必要に応じて社会保険労務士・弁護士にご確認ください。</p>
+</div>
+</section>
+
+<section class="cta">
+<h2>指針10項目を「全部」そろえるなら:カスハラ対策 完全版パック</h2>
+<p>無料書類でカバーできるのは①②③の一部です。完全版パックは、相談対応・事実確認・被害者ケア・再発防止・悪質ケース対処・記録まで、10項目すべての実施に必要な書類をWord/Excel/PowerPointでまとめました。</p>
+<ul>
+<li>業種別カスハラ対応マニュアル(11業種)</li>
+<li>就業規則・ハラスメント防止規程への追記条文例</li>
+<li>相談記録票・事実確認シート・再発防止報告書(Excel)</li>
+<li>警告文・出入り禁止通知・録音告知の掲示文</li>
+<li>従業員研修スライド+理解度テスト、措置の実施記録台帳</li>
+</ul>
+<a class="btn buy" href="pack.html">完全版パックの内容を見る</a>
+</section>
+
+<section class="card">
+<h2>よくある質問</h2>
+<h3>Q. いつから義務化されましたか?</h3>
+<p>2026年10月1日からです。改正労働施策総合推進法により、カスハラ対策が事業主の「雇用管理上の措置義務」になりました。厚生労働省は2026年2月に、講ずべき措置を定めた指針を公表しています。</p>
+<h3>Q. 従業員が数人の店でも必要ですか?</h3>
+<p>必要です。労働者を1人でも雇用していれば対象で、パート・アルバイトも保護の対象です。</p>
+<h3>Q. 対応しないとどうなりますか?</h3>
+<p>直接の刑事罰はありませんが、行政の助言・指導・勧告の対象となり、勧告に従わない場合は企業名が公表される可能性があります。また、従業員がカスハラで心身を害した場合、安全配慮義務違反として損害賠償を求められるリスクもあります。</p>
+<p><a href="kasuhara-gimuka.html">義務化の内容をくわしく見る →</a></p>
+</section>
+</main>
+<footer>義務化対応ラボは、中小企業・店舗の法改正対応をかんたんにするための情報サイトです。掲載情報は公表資料をもとに作成していますが、個別の判断は専門家にご相談ください。<br><a href="privacy.html">プライバシーポリシー・運営者情報</a></footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

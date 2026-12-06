@@ -1,0 +1,49 @@
+:root{--ink:#1d2430;--sub:#5b6472;--line:#e3e6eb;--bg:#f7f8fa;--card:#fff;--brand:#0b5cad;--brand2:#e8f1fb;--warn:#b42318;--warnbg:#fef3f2;--ok:#067647;--okbg:#ecfdf3}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",Meiryo,sans-serif;color:var(--ink);background:var(--bg);line-height:1.8;font-size:16px}
+a{color:var(--brand)}
+header.site{background:#fff;border-bottom:1px solid var(--line)}
+header.site .in{max-width:980px;margin:auto;padding:12px 16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+header.site .logo{font-weight:800;font-size:18px;text-decoration:none;color:var(--ink)}
+header.site .logo span{color:var(--brand)}
+header.site nav{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}
+header.site nav a{text-decoration:none;color:var(--sub)}
+main{max-width:980px;margin:auto;padding:16px}
+.hero{background:linear-gradient(135deg,#0b5cad,#083f78);color:#fff;border-radius:14px;padding:28px 22px;margin:8px 0 20px}
+.hero h1{margin:0 0 8px;font-size:clamp(22px,4.4vw,32px);line-height:1.4}
+.hero p{margin:0 0 14px;opacity:.95}
+.badge{display:inline-block;background:#fff;color:var(--warn);font-weight:700;border-radius:999px;padding:2px 12px;font-size:13px;margin-bottom:10px}
+.btn{display:inline-block;background:var(--brand);color:#fff;border:0;border-radius:10px;padding:12px 18px;font-size:16px;font-weight:700;text-decoration:none;cursor:pointer}
+.btn.white{background:#fff;color:var(--brand)}
+.btn.ghost{background:#fff;color:var(--brand);border:2px solid var(--brand)}
+.btn.buy{background:#e8590c}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:0 0 18px}
+.card h2{margin-top:0;font-size:21px;line-height:1.5}
+h2{font-size:22px}h3{font-size:18px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.pill{background:var(--brand2);border-radius:10px;padding:12px}
+.pill b{display:block}
+.check{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed var(--line)}
+.check input{width:22px;height:22px;margin-top:3px;flex:none}
+.check small{display:block;color:var(--sub)}
+label.f{display:block;font-weight:700;margin:12px 0 4px}
+input[type=text],select,textarea{width:100%;padding:10px;border:1px solid #c9ced6;border-radius:8px;font-size:16px;font-family:inherit}
+.result{border-radius:12px;padding:16px;margin-top:14px}
+.result.bad{background:var(--warnbg);border:1px solid #fecdca}
+.result.good{background:var(--okbg);border:1px solid #abefc6}
+.doc{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px;white-space:pre-wrap;font-family:inherit;max-height:420px;overflow:auto}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;cursor:pointer;font-size:14px}
+.tabs button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.note{font-size:13px;color:var(--sub)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+th{background:var(--brand2)}
+.cta{background:#fff7ed;border:2px solid #fdba74;border-radius:14px;padding:20px;margin:18px 0}
+.cta h2{margin-top:0}
+article h1{font-size:clamp(22px,4vw,30px);line-height:1.45}
+article .lead{color:var(--sub)}
+.toc{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 18px}
+footer{max-width:980px;margin:30px auto;padding:16px;color:var(--sub);font-size:13px;border-top:1px solid var(--line)}
+@media print{header.site,footer,.no-print,.cta{display:none!important}body{background:#fff}.doc{max-height:none;border:0}}
