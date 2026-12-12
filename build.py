@@ -5,7 +5,7 @@ BASE = "https://tomococoa.github.io/gimuka-lab/"
 HEAD = """<!DOCTYPE html>
 <html lang="ja"><head><script async src="https://www.googletagmanager.com/gtag/js?id=G-VL9S5NE377"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-VL9S5NE377');</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{url}">
-<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="article">
+<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="article"><meta property="og:url" content="{url}"><meta property="og:site_name" content="義務化対応ラボ"><meta property="og:locale" content="ja_JP"><meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="assets/style.css">{ld}</head><body>
 <header class="site"><div class="in"><a class="logo" href="./">義務化対応<span>ラボ</span></a><nav><a href="./#diag">無料診断</a><a href="./#gen">書類作成</a><a href="kasuhara-gimuka.html">義務化の解説</a><a href="gyoshu.html">業種別の対策</a><a href="pack.html">完全版パック</a></nav></div></header>
 <main><article class="card">"""
