@@ -12,12 +12,44 @@ HEAD = """<!DOCTYPE html>
 CTA = """<section class="cta"><h2>まずは無料で:指針10項目チェック&書類の自動作成</h2><p>基本方針・社内周知文・相談窓口のお知らせ・対応フローを、業種にあわせて数分で作成できます。入力内容は外部に送信されません。</p><a class="btn" href="./#diag">無料で診断・作成する</a> <a class="btn buy" href="pack.html">完全版パックを見る</a></section>"""
 FOOT = """</article>{cta}</main><footer>義務化対応ラボは、中小企業・店舗の法改正対応をかんたんにするための情報サイトです。掲載情報は公表資料をもとに作成していますが、個別の判断は専門家にご相談ください。<br><a href="privacy.html">プライバシーポリシー・運営者情報</a><br>姉妹サイト:<a href="https://tomococoa.github.io/sumahodai-lab/">スマホ代ラボ(スマホ料金の比較・診断)</a> / <a href="https://tomococoa.github.io/tedori-lab/">手取りラボ(年収の手取り計算)</a></footer><script src="assets/app.js"></script></body></html>"""
 
+# 記事の一覧(「あわせて読みたい」の候補)。新しい記事を作ったらここに1行足す。
+ARTICLES = {
+    "kasuhara-gimuka.html": ("カスハラ対策義務化とは?中小企業がやるべき10項目と罰則", "対象・定義・指針の10項目・罰則をまとめて確認"),
+    "gyoshu.html": ("【業種別】カスハラ対策の具体例と優先してやるべきこと", "10業種の起こりやすい事例と優先したい対策"),
+    "kasuhara-kenshu.html": ("カスハラ対策の従業員研修のやり方", "30分で回せる研修の進め方と実施記録の残し方"),
+    "kyushokusha-sekuhara.html": ("求職者等へのセクハラ防止の義務化", "面接・インターンなど採用場面での対策"),
+    "kaigo-kasuhara.html": ("介護事業所のカスハラ対策", "利用者・家族からのハラスメントへの備え方"),
+    "inshoku-kasuhara.html": ("飲食店のカスハラ対策", "長時間の居座り・過度な要求への対応目安"),
+    "iryo-kasuhara.html": ("医療機関のカスハラ対策", "応招義務との整理と院内掲示の文例"),
+}
+TOOL = ("./#gen", "無料の書類作成ツール", "基本方針・周知文・相談窓口のお知らせを数分で作成")
+# 記事ごとの関連記事(内容の近い順)。ここに無い記事は DEFAULT_RELATED から自動で選ぶ。
+RELATED = {
+    "kasuhara-gimuka.html": ["gyoshu.html", "kasuhara-kenshu.html", "kyushokusha-sekuhara.html"],
+    "gyoshu.html": ["inshoku-kasuhara.html", "kaigo-kasuhara.html", "iryo-kasuhara.html"],
+    "kasuhara-kenshu.html": ["kasuhara-gimuka.html", "gyoshu.html", "kyushokusha-sekuhara.html"],
+    "kyushokusha-sekuhara.html": ["kasuhara-gimuka.html", "kasuhara-kenshu.html", "gyoshu.html"],
+    "kaigo-kasuhara.html": ["iryo-kasuhara.html", "gyoshu.html", "kasuhara-kenshu.html"],
+    "inshoku-kasuhara.html": ["gyoshu.html", "kasuhara-kenshu.html", "kasuhara-gimuka.html"],
+    "iryo-kasuhara.html": ["kaigo-kasuhara.html", "gyoshu.html", "kasuhara-kenshu.html"],
+}
+DEFAULT_RELATED = ["kasuhara-gimuka.html", "gyoshu.html", "kasuhara-kenshu.html", "kyushokusha-sekuhara.html"]
+NO_RELATED = {"index.html", "pack.html", "privacy.html"}
+
+def related_html(fn):
+    if fn in NO_RELATED:
+        return ""
+    picks = [p for p in RELATED.get(fn, DEFAULT_RELATED) if p != fn and p in ARTICLES][:3]
+    items = [(p, *ARTICLES[p]) for p in picks] + [TOOL]
+    lis = "".join(f'<li><a href="{h}">{t}</a><span>{d}</span></li>' for h, t, d in items)
+    return f'\n<!-- related:start --><section class="related"><h2>あわせて読みたい</h2><ul>{lis}</ul></section><!-- related:end -->'
+
 def page(fn, title, desc, body, cta=True, updated="2026-12-07"):
     ld = {"@context": "https://schema.org", "@type": "Article", "headline": title, "dateModified": updated,
           "author": {"@type": "Organization", "name": "義務化対応ラボ"}}
     html = HEAD.format(title=title, desc=desc, url=BASE + fn,
                        ld='<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>")
-    html += body + FOOT.format(cta=CTA if cta else "")
+    html += body + related_html(fn) + FOOT.format(cta=CTA if cta else "")
     open(fn, "w", encoding="utf-8").write(html)
     return fn
 
@@ -432,7 +464,8 @@ pages.append(page("iryo-kasuhara.html",
 <p class="note">※ 本ページは公表資料をもとにした一般的な解説で、個別の事案への適用を保証するものではありません。診療を行わない判断は個別の事情によるため、必要に応じて弁護士等の専門家にご確認ください。書類はひな形です。<br>参考:厚生労働省「事業主が職場における顧客等の言動に起因する問題に関して雇用管理上講ずべき措置等についての指針」(令和8年厚生労働省告示第51号)、厚生労働省医政局地域医療計画課 事務連絡「労働施策の総合的な推進並びに労働者の雇用の安定及び職業生活の充実等に関する法律等の一部を改正する法律の施行(ハラスメント対策関係)に係る周知への御協力について(依頼)」(令和8年7月8日)、厚生労働省医政局長通知「応招義務をはじめとした診察治療の求めに対する適切な対応の在り方等について」(令和元年12月25日 医政発1225第4号)、厚生労働省「医療分野のカスタマーハラスメント対策について」(2040年に向けた看護職員の養成・確保の在り方に関する検討会 第5回資料4、令和8年9月14日)。</p>""", updated="2026-12-12"))
 
 # sitemap / robots
-urls = "".join(f"<url><loc>{BASE}{'' if p=='index.html' else p}</loc><lastmod>{'2026-12-12' if p in ('iryo-kasuhara.html','gyoshu.html','index.html') else '2026-12-10' if p in ('inshoku-kasuhara.html',) else '2026-12-09' if p in ('kyushokusha-sekuhara.html','kasuhara-gimuka.html','index.html','kasuhara-kenshu.html','gyoshu.html','kaigo-kasuhara.html') else '2026-12-07'}</lastmod></url>" for p in pages)
+LASTMOD = "2026-12-14"  # 記事を更新したらこの日付も更新
+urls = "".join(f"<url><loc>{BASE}{'' if p=='index.html' else p}</loc><lastmod>{LASTMOD if (p in ARTICLES) else '2026-12-12' if p=='index.html' else '2026-12-07'}</lastmod></url>" for p in pages)
 open("sitemap.xml", "w").write(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>')
 open("robots.txt", "w").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n")
 open(".nojekyll", "w").write("")
