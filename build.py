@@ -10,7 +10,7 @@ HEAD = """<!DOCTYPE html>
 <header class="site"><div class="in"><a class="logo" href="./">義務化対応<span>ラボ</span></a><nav><a href="./#diag">無料診断</a><a href="./#gen">書類作成</a><a href="kasuhara-gimuka.html">義務化の解説</a><a href="gyoshu.html">業種別の対策</a><a href="pack.html">完全版パック</a></nav></div></header>
 <main><article class="card">"""
 CTA = """<section class="cta"><h2>まずは無料で:指針10項目チェック&書類の自動作成</h2><p>基本方針・社内周知文・相談窓口のお知らせ・対応フローを、業種にあわせて数分で作成できます。入力内容は外部に送信されません。</p><a class="btn" href="./#diag">無料で診断・作成する</a> <a class="btn buy" href="pack.html">完全版パックを見る</a></section>"""
-FOOT = """</article>{cta}</main><footer>義務化対応ラボは、中小企業・店舗の法改正対応をかんたんにするための情報サイトです。掲載情報は公表資料をもとに作成していますが、個別の判断は専門家にご相談ください。<br><a href="privacy.html">プライバシーポリシー・運営者情報</a></footer><script src="assets/app.js"></script></body></html>"""
+FOOT = """</article>{cta}</main><footer>義務化対応ラボは、中小企業・店舗の法改正対応をかんたんにするための情報サイトです。掲載情報は公表資料をもとに作成していますが、個別の判断は専門家にご相談ください。<br><a href="privacy.html">プライバシーポリシー・運営者情報</a><br>姉妹サイト:<a href="https://tomococoa.github.io/sumahodai-lab/">スマホ代ラボ(スマホ料金の比較・診断)</a> / <a href="https://tomococoa.github.io/tedori-lab/">手取りラボ(年収の手取り計算)</a></footer><script src="assets/app.js"></script></body></html>"""
 
 def page(fn, title, desc, body, cta=True, updated="2026-12-07"):
     ld = {"@context": "https://schema.org", "@type": "Article", "headline": title, "dateModified": updated,
