@@ -21,7 +21,7 @@ jobs:
         with: {fetch-depth: 0}
       - run: python3 .github/indexnow.py
         env:
-          SITE_BASE: https://tomococoa.github.io/gimuka-lab
+          SITE_BASE: https://gimukalab.com
           SITE_DIR: .
           INDEXNOW_KEY: e0cf7cfa91e6194d94fea6dec58e209c
           MODE: ${{ github.event_name == 'workflow_dispatch' && 'all' || 'changed' }}
