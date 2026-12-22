@@ -53,3 +53,24 @@ footer{max-width:980px;margin:30px auto;padding:16px;color:var(--sub);font-size:
 .related li{padding:8px 0;border-bottom:1px dashed var(--line)}
 .related li a{font-weight:700}
 .related li span{display:block;font-size:13px;color:var(--sub)}
+
+article .toc{margin-bottom:22px}article h2{margin:30px 0 10px;line-height:1.5}.card>.grid{margin-bottom:18px}
+.crumb{font-size:13px;color:var(--sub);margin:0 0 6px}.crumb a{color:var(--sub)}
+.sec{margin:26px 0 12px}
+.cards{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin-bottom:18px}
+.tcard{display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid var(--line);border-top:5px solid var(--brand);border-radius:12px;padding:16px;text-decoration:none;color:var(--ink)}
+.tcard b{font-size:18px;line-height:1.5}.tcard span{color:var(--sub);font-size:14px;flex:1}.tcard i{font-style:normal;font-weight:700;color:var(--brand)}
+.tcard:hover{border-color:var(--brand)}
+.two{display:grid;gap:0 18px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.links{margin:0;padding-left:1.2em}.links li{margin:6px 0}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:0 8px;background:#e8f1fb;color:#0b5cad;white-space:nowrap}.tag.red{background:#fef3f2;color:#b42318}
+.ex{white-space:pre-wrap;background:#f7f8fa;border-left:4px solid var(--brand);border-radius:6px;padding:12px 14px;margin:8px 0 12px}
+.scroll{overflow-x:auto}.scroll table{min-width:680px}.scroll table.wide{min-width:900px}
+.cols{display:grid;gap:0 16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.pitem{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}
+.phead{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}.phead select{width:auto;min-width:230px}
+.warnline{font-size:14px;border-radius:8px;padding:8px 12px;margin:10px 0 0;background:#fff7ed;border:1px solid #fdba74}.warnline.lv3{background:var(--warnbg);border-color:#fecdca}.warnline.lv1{background:var(--brand2);border-color:#c5dbf3}
+.mini{margin-top:6px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 10px;font-size:13px;cursor:pointer;color:var(--brand)}
+.result.mid{background:#fff7ed;border:1px solid #fdba74}
+.doc.paper{white-space:normal;max-height:640px}
+@media(max-width:600px){.phead select{width:100%}th,td{padding:6px}}

@@ -1,0 +1,4 @@
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"カスハラ対策の義務化はいつからですか?","acceptedAnswer":{"@type":"Answer","text":"改正労働施策総合推進法により、2026年10月1日から事業主の雇用管理上の措置義務となりました。"}},
+{"@type":"Question","name":"小さな会社や個人事業主も対象ですか?","acceptedAnswer":{"@type":"Answer","text":"労働者を1人でも雇用している事業主は、企業規模や業種を問わず対象です。パート・アルバイトも保護の対象です。"}},
+{"@type":"Question","name":"対応しないと罰則はありますか?","acceptedAnswer":{"@type":"Answer","text":"措置義務違反に直接の刑事罰はありませんが、助言・指導・勧告の対象となり、勧告に従わない場合は企業名が公表される可能性があります。報告をしない・虚偽の報告をした場合は20万円以下の過料の対象です。"}}]}

@@ -5,12 +5,15 @@ BASE = "https://gimukalab.com/"
 HEAD = """<!DOCTYPE html>
 <html lang="ja"><head><script async src="https://www.googletagmanager.com/gtag/js?id=G-VL9S5NE377"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-VL9S5NE377');</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{url}">
-<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="article"><meta property="og:url" content="{url}"><meta property="og:site_name" content="義務化対応ラボ"><meta property="og:locale" content="ja_JP"><meta name="twitter:card" content="summary">
-<link rel="stylesheet" href="assets/style.css">{ld}</head><body>
-<header class="site"><div class="in"><a class="logo" href="./">義務化対応<span>ラボ</span></a><nav><a href="./#diag">無料診断</a><a href="./#gen">書類作成</a><a href="kasuhara-gimuka.html">義務化の解説</a><a href="gyoshu.html">業種別の対策</a><a href="pack.html">完全版パック</a></nav></div></header>
-<main><article class="card">"""
-CTA = """<section class="cta"><h2>まずは無料で:指針10項目チェック&書類の自動作成</h2><p>基本方針・社内周知文・相談窓口のお知らせ・対応フローを、業種にあわせて数分で作成できます。入力内容は外部に送信されません。</p><a class="btn" href="./#diag">無料で診断・作成する</a> <a class="btn buy" href="pack.html">完全版パックを見る</a></section>"""
-FOOT = """</article>{cta}</main><footer>義務化対応ラボは、中小企業・店舗の法改正対応をかんたんにするための情報サイトです。掲載情報は公表資料をもとに作成していますが、個別の判断は専門家にご相談ください。<br><a href="privacy.html">プライバシーポリシー・運営者情報</a><br>姉妹サイト:<a href="https://sumahodailab.com/">スマホ代ラボ(スマホ料金の比較・診断)</a> / <a href="https://tedorilabo.com/">手取りラボ(年収の手取り計算)</a></footer><script src="assets/app.js"></script></body></html>"""
+<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="{ogtype}"><meta property="og:url" content="{url}"><meta property="og:image" content="https://gimukalab.com/assets/ogp.png"><meta property="og:site_name" content="義務化対応ラボ"><meta property="og:locale" content="ja_JP"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/style.css?v=1222">{ld}</head><body>
+<header class="site"><div class="in"><a class="logo" href="./">義務化対応<span>ラボ</span></a><nav><a href="./#tools">無料ツール</a><a href="kasuhara-gimuka.html">カスハラ対策</a><a href="part-yuki-2026.html">パート・有期の待遇差</a><a href="gimuka-calendar.html">義務化カレンダー</a><a href="pack.html">書類パック</a></nav></div></header>
+<main>"""
+CTA = """<section class="cta"><h2>まずは無料で:指針10項目チェック&書類の自動作成</h2><p>基本方針・社内周知文・相談窓口のお知らせ・対応フローを、業種にあわせて数分で作成できます。入力内容は外部に送信されません。</p><a class="btn" href="kasuhara-tool.html#diag">無料で診断・作成する</a> <a class="btn buy" href="pack.html">完全版パックを見る</a></section>"""
+# パート・有期シリーズの案内。第2弾パックをBOOTHに出品したら PART_PACK_URL に商品ページを入れる(空の間は有料パックの案内を出さない)
+PART_PACK_URL = ""
+CTA_PART = """<section class="cta"><h2>待遇差の説明書を、無料で下書きまで</h2><p>待遇ごとに「違いがあるか」を選ぶだけで、説明書と労働条件通知書の追記文ができます。注意が必要な差には印がつきます。登録不要、入力内容は外部に送信されません。</p><a class="btn" href="taigusa-tool.html">無料で説明書を作成する</a>{pack}</section>"""
+FOOT = """{cta}</main><footer>義務化対応ラボは、中小企業・店舗の法改正対応をかんたんにするための情報サイトです。掲載情報は公表資料をもとに作成していますが、個別の判断は専門家にご相談ください。<br><a href="gimuka-calendar.html">中小企業の義務化カレンダー</a> / <a href="kasuhara-tool.html">カスハラ対策ツール</a> / <a href="taigusa-tool.html">待遇差の説明書ツール</a> / <a href="privacy.html">プライバシーポリシー・運営者情報</a><br>姉妹サイト:<a href="https://sumahodailab.com/">スマホ代ラボ(スマホ料金の比較・診断)</a> / <a href="https://tedorilabo.com/">手取りラボ(年収の手取り計算)</a></footer>{scripts}</body></html>"""
 
 # 記事の一覧(「あわせて読みたい」の候補)。新しい記事を作ったらここに1行足す。
 ARTICLES = {
@@ -23,41 +26,91 @@ ARTICLES = {
     "iryo-kasuhara.html": ("医療機関のカスハラ対策", "応招義務との整理と院内掲示の文例"),
     "kasuhara-keikokubun.html": ("カスハラの警告文・出入り禁止通知の書き方", "段階的な進め方と例文、書くときの注意点"),
     "kasuhara-jorei.html": ("カスハラ防止条例と国の義務の違い", "東京都・北海道・愛知県などの条例と法律の関係"),
+    "part-yuki-2026.html": ("パート・有期の同一労働同一賃金 2026年10月改正でやること5つ", "改正の3つのポイントと、4月の契約更新までの進め方"),
+    "part-tsuchisho.html": ("労働条件通知書「待遇の相違の説明」の文例", "そのまま使える文例と、渡しそびれた人への別紙"),
+    "taigusa-setsumeisho.html": ("待遇差の説明書の書き方", "賞与・手当・休暇の「違いの理由」の例文とNG例"),
+    "part-teate.html": ("パートの賞与・手当・休暇なしは違法?早見表20項目", "改正ガイドラインで見る待遇ごとの考え方"),
+    "gimuka-calendar.html": ("中小企業の義務化カレンダー2026〜2028年", "施行日・対象・必要な書類を一覧で確認"),
 }
-TOOL = ("./#gen", "無料の書類作成ツール", "基本方針・周知文・相談窓口のお知らせを数分で作成")
+TOOL_PART = ("taigusa-tool.html", "待遇差の説明書 自動作成ツール(無料)", "違いを選ぶだけで説明書と通知書の追記文を作成")
+TOOL = ("kasuhara-tool.html#gen", "無料の書類作成ツール", "基本方針・周知文・相談窓口のお知らせを数分で作成")
 # 記事ごとの関連記事(内容の近い順)。ここに無い記事は DEFAULT_RELATED から自動で選ぶ。
 RELATED = {
     "gyoshu.html": ["inshoku-kasuhara.html", "kaigo-kasuhara.html", "iryo-kasuhara.html"],
-    "kasuhara-kenshu.html": ["kasuhara-gimuka.html", "gyoshu.html", "kyushokusha-sekuhara.html"],
-    "kyushokusha-sekuhara.html": ["kasuhara-gimuka.html", "kasuhara-kenshu.html", "gyoshu.html"],
+    "kasuhara-kenshu.html": ["kasuhara-gimuka.html", "gyoshu.html", "part-yuki-2026.html"],
+    "kyushokusha-sekuhara.html": ["kasuhara-gimuka.html", "part-yuki-2026.html", "gimuka-calendar.html"],
     "kaigo-kasuhara.html": ["iryo-kasuhara.html", "gyoshu.html", "kasuhara-kenshu.html"],
     "inshoku-kasuhara.html": ["gyoshu.html", "kasuhara-kenshu.html", "kasuhara-gimuka.html"],
     "iryo-kasuhara.html": ["kaigo-kasuhara.html", "gyoshu.html", "kasuhara-keikokubun.html"],
     "kasuhara-keikokubun.html": ["kasuhara-gimuka.html", "inshoku-kasuhara.html", "gyoshu.html"],
-    "kasuhara-gimuka.html": ["gyoshu.html", "kasuhara-jorei.html", "kasuhara-keikokubun.html"],
+    "kasuhara-gimuka.html": ["gyoshu.html", "kasuhara-keikokubun.html", "gimuka-calendar.html"],
     "kasuhara-jorei.html": ["kasuhara-gimuka.html", "kasuhara-keikokubun.html", "gyoshu.html"],
+    "part-yuki-2026.html": ["part-tsuchisho.html", "taigusa-setsumeisho.html", "part-teate.html"],
+    "part-tsuchisho.html": ["taigusa-setsumeisho.html", "part-yuki-2026.html", "part-teate.html"],
+    "taigusa-setsumeisho.html": ["part-teate.html", "part-tsuchisho.html", "part-yuki-2026.html"],
+    "part-teate.html": ["taigusa-setsumeisho.html", "part-yuki-2026.html", "part-tsuchisho.html"],
+    "gimuka-calendar.html": ["kasuhara-gimuka.html", "part-yuki-2026.html", "kyushokusha-sekuhara.html"],
 }
 DEFAULT_RELATED = ["kasuhara-gimuka.html", "gyoshu.html", "kasuhara-kenshu.html", "kyushokusha-sekuhara.html"]
-NO_RELATED = {"index.html", "pack.html", "privacy.html"}
+NO_RELATED = {"index.html", "pack.html", "privacy.html", "kasuhara-tool.html", "taigusa-tool.html"}
 
 def related_html(fn):
     if fn in NO_RELATED:
         return ""
     picks = [p for p in RELATED.get(fn, DEFAULT_RELATED) if p != fn and p in ARTICLES][:3]
-    items = [(p, *ARTICLES[p]) for p in picks] + [TOOL]
+    items = [(p, *ARTICLES[p]) for p in picks] + ([TOOL_PART] if fn in PART_PAGES else [TOOL_PART, TOOL] if fn == "gimuka-calendar.html" else [TOOL])
     lis = "".join(f'<li><a href="{h}">{t}</a><span>{d}</span></li>' for h, t, d in items)
     return f'\n<!-- related:start --><section class="related"><h2>あわせて読みたい</h2><ul>{lis}</ul></section><!-- related:end -->'
 
-def page(fn, title, desc, body, cta=True, updated="2026-12-07"):
-    ld = {"@context": "https://schema.org", "@type": "Article", "headline": title, "dateModified": updated,
-          "author": {"@type": "Organization", "name": "義務化対応ラボ"}}
-    html = HEAD.format(title=title, desc=desc, url=BASE + fn,
-                       ld='<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>")
-    html += body + related_html(fn) + FOOT.format(cta=CTA if cta else "")
+PART_PAGES = {"part-yuki-2026.html", "part-tsuchisho.html", "taigusa-setsumeisho.html", "part-teate.html"}
+LASTMOD = {}  # ページごとの更新日(sitemap.xml 用。page() の updated がそのまま入る)
+SITE_NAME = "義務化対応ラボ"
+
+def page(fn, title, desc, body, cta=True, updated="2026-12-07", theme="kasuhara", raw=False, ld=None, scripts=""):
+    """raw=True はトップ・ツール用(本文を記事の枠に入れない)。theme="part" はパート・有期シリーズの案内を付ける。"""
+    url = BASE + ("" if fn == "index.html" else fn)
+    if ld is None:
+        name = title.split("|")[0]
+        img = BASE + "assets/ogp.png"
+        org = {"@type": "Organization", "name": SITE_NAME, "url": BASE}
+        if raw:
+            ld = [{"@context": "https://schema.org", "@type": "WebApplication", "name": name, "url": url, "description": desc,
+                   "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "inLanguage": "ja",
+                   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}]
+        else:
+            ld = [{"@context": "https://schema.org", "@type": "Article", "headline": name, "description": desc, "image": img,
+                   "mainEntityOfPage": url, "dateModified": updated, "author": org, "publisher": org}]
+        ld.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": SITE_NAME, "item": BASE},
+            {"@type": "ListItem", "position": 2, "name": name, "item": url}]})
+    html = HEAD.format(title=title, desc=desc, url=url, ogtype="website" if raw else "article",
+                       ld="".join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False) + "</script>" for x in ld))
+    if raw:
+        html += body
+        block = ""
+    else:
+        crumb = f'<p class="crumb"><a href="./">トップ</a> &gt; {title.split("|")[0]}</p>'
+        html += '<article class="card">' + crumb + body + related_html(fn) + "</article>"
+        block = CTA
+        if theme == "part":
+            block = CTA_PART.format(pack=f' <a class="btn buy" href="{PART_PACK_URL}" rel="noopener">実務パックを見る</a>' if PART_PACK_URL else "")
+        elif theme is None:
+            block = ""
+    html += FOOT.format(cta=block if cta else "", scripts='<script src="assets/app.js?v=1222"></script>' + scripts)
     open(fn, "w", encoding="utf-8").write(html)
+    LASTMOD[fn] = updated
     return fn
 
-pages = ["index.html"]
+import build_home, build_part
+pages = []
+pages.append(page("index.html", "中小企業の義務化対応 無料ツールとひな形|カスハラ対策・パート有期の待遇差の説明|義務化対応ラボ",
+ "カスハラ対策、パート・有期の待遇差の説明、求職者等へのセクハラ防止など、中小企業・店舗に義務づけられた対応を無料の診断と書類の自動作成でサポート。施行日の一覧と文例つき。登録不要。",
+ build_home.HOME_BODY, cta=False, updated="2026-12-22", raw=True,
+ ld=[{"@context": "https://schema.org", "@type": "WebSite", "name": SITE_NAME, "url": BASE, "inLanguage": "ja"}]))
+pages.append(page("kasuhara-tool.html", "カスハラ対策 基本方針・社内周知文のひな形を無料で自動作成|指針10項目の診断つき|義務化対応ラボ",
+ "2026年10月1日から全事業主の義務になったカスハラ対策。指針10項目の無料チェックと、基本方針・社内周知文・相談窓口のお知らせ・対応フローを11業種別に自動作成。登録不要・入力内容は送信されません。",
+ build_home.kasuhara_tool_body(), cta=False, updated="2026-12-22", raw=True,
+ ld=[json.load(open("_parts/kasuhara-faq.json", encoding="utf-8"))]))
 
 pages.append(page("kasuhara-gimuka.html",
  "カスハラ対策義務化とは?中小企業がやるべき10項目と罰則をやさしく解説|義務化対応ラボ",
@@ -106,7 +159,7 @@ pages.append(page("kasuhara-gimuka.html",
 <li><b>対応フローを共有する</b>(②⑤) … 「一人で対応しない」「110番してよい」を明文化</li>
 <li><b>記録・事後対応の様式を用意する</b>(④〜⑧) … 相談記録票、事実確認シート、警告文など</li>
 <li><b>研修を実施し、記録を残す</b> … いつ誰に周知・研修したかの記録が重要(<a href="kasuhara-kenshu.html">研修のやり方</a>)</li></ol>
-<p>1〜3は<a href="./#gen">無料の書類作成ツール</a>ですぐに整えられます。4・5の様式一式は<a href="pack.html">完全版パック</a>にまとめています。</p>
+<p>1〜3は<a href="kasuhara-tool.html#gen">無料の書類作成ツール</a>ですぐに整えられます。4・5の様式一式は<a href="pack.html">完全版パック</a>にまとめています。</p>
 <p class="note">参考:厚生労働省「事業主が職場における顧客等の言動に起因する問題に関して雇用管理上講ずべき措置等についての指針」(令和8年厚生労働省告示第51号)ほか公表資料。</p>"""))
 
 from_ind = [
@@ -126,7 +179,7 @@ pages.append(page("gyoshu.html",
  "【業種別】カスハラ対策の具体例と優先してやるべきこと(小売・飲食・介護・医療ほか10業種)|義務化対応ラボ",
  "小売、飲食、介護、医療、宿泊、コールセンター、不動産、運輸、教育・保育、BtoBの10業種別に、起こりやすいカスハラと優先して整えたい対策を整理。",
  "<h1>【業種別】カスハラ対策の具体例と優先してやるべきこと</h1><p class=\"lead\">最終更新:2026年12月7日</p><p>2026年10月から義務化されたカスハラ対策は、指針の10項目を満たすことが基本です。ただし、どんなカスハラが起きやすいか、何から整えるべきかは業種によって異なります。ここでは10業種について、起こりやすい事例と優先して整えたい対策をまとめました。義務の全体像は<a href=\"kasuhara-gimuka.html\">義務化の解説</a>をご覧ください。</p>" + rows +
- "<h2>共通して必ず必要なもの</h2><ul><li>基本方針の策定と周知(掲示・配布・朝礼など)</li><li>相談窓口の設置とお知らせ</li><li>「一人で対応しない」「身の危険があれば110番」の明文化</li><li>相談記録・事実確認・再発防止の様式</li><li>周知・研修を実施した記録(<a href=\"kasuhara-kenshu.html\">研修のやり方</a>)</li></ul><p>上の3つは<a href=\"./#gen\">無料ツール</a>で業種を選ぶだけで作成できます。</p>"))
+ "<h2>共通して必ず必要なもの</h2><ul><li>基本方針の策定と周知(掲示・配布・朝礼など)</li><li>相談窓口の設置とお知らせ</li><li>「一人で対応しない」「身の危険があれば110番」の明文化</li><li>相談記録・事実確認・再発防止の様式</li><li>周知・研修を実施した記録(<a href=\"kasuhara-kenshu.html\">研修のやり方</a>)</li></ul><p>上の3つは<a href=\"kasuhara-tool.html#gen\">無料ツール</a>で業種を選ぶだけで作成できます。</p>"))
 
 pages.append(page("pack.html",
  "カスハラ対策 完全版パック(指針10項目対応・11業種・Word/Excel/PowerPoint)|義務化対応ラボ",
@@ -232,7 +285,7 @@ pages.append(page("kyushokusha-sekuhara.html",
 <li><b>相談窓口を決めて採用ページ・案内メールに載せる</b>(④⑩)… 既存のハラスメント窓口と一体で可</li>
 <li><b>面接官・リクルーターに周知・研修し、記録を残す</b>(①③⑤)</li>
 <li><b>相談があったときの記録様式を用意する</b>(⑥〜⑨)</li></ol>
-<p>相談窓口のお知らせ・社内周知文・対応フローは、<a href="./#gen">無料の書類作成ツール</a>(カスハラ対策用)で作った文書をベースに、対象に「求職者等」を加えて使うこともできます。規程の追記条文例・相談記録票・措置の実施記録台帳などの様式一式は<a href="pack.html">完全版パック</a>にまとめています。</p>
+<p>相談窓口のお知らせ・社内周知文・対応フローは、<a href="kasuhara-tool.html#gen">無料の書類作成ツール</a>(カスハラ対策用)で作った文書をベースに、対象に「求職者等」を加えて使うこともできます。規程の追記条文例・相談記録票・措置の実施記録台帳などの様式一式は<a href="pack.html">完全版パック</a>にまとめています。</p>
 
 <h2>7. 対応しないとどうなる?</h2>
 <p>措置義務違反そのものに直接の刑事罰はありません。ただし、男女雇用機会均等法の措置義務として都道府県労働局(雇用環境・均等部・室)による助言・指導等の対象となります。また、採用活動でのセクハラは企業の評判や採用力に直結し、被害者からの損害賠償請求につながるおそれもあります。具体的な取扱いは厚生労働省の指針・Q&Aや労働局でご確認ください。</p>
@@ -281,7 +334,7 @@ pages.append(page("kasuhara-kenshu.html",
 <ul><li>実施日・時間・形式(集合/動画/朝礼)</li><li>対象者と受講者名(欠席者のフォロー日)</li><li>使用した資料・説明した内容</li><li>理解度テストの実施有無</li></ul>
 
 <h2>6. 研修資料を最短で用意するには</h2>
-<p>方針・社内周知文・対応フローは、<a href="./#gen">無料の書類作成ツール</a>で業種を選ぶだけで作成でき、そのまま研修の配布資料になります。研修スライド(PowerPoint)・理解度テスト・措置の実施記録台帳・業種別対応マニュアルをまとめて使いたい場合は、<a href="pack.html">完全版パック</a>をご利用ください。</p>
+<p>方針・社内周知文・対応フローは、<a href="kasuhara-tool.html#gen">無料の書類作成ツール</a>で業種を選ぶだけで作成でき、そのまま研修の配布資料になります。研修スライド(PowerPoint)・理解度テスト・措置の実施記録台帳・業種別対応マニュアルをまとめて使いたい場合は、<a href="pack.html">完全版パック</a>をご利用ください。</p>
 <p class="note">※ 本ページは公表資料をもとにした一般的な解説です。資料はひな形として自社の実態にあわせて調整し、必要に応じて社会保険労務士・弁護士にご確認ください。<br>参考:厚生労働省「事業主が職場における顧客等の言動に起因する問題に関して雇用管理上講ずべき措置等についての指針」(令和8年厚生労働省告示第51号)、厚生労働省「カスタマーハラスメント対策企業マニュアル(令和8年度改訂版)」(令和8年9月)。</p>""", updated="2026-12-09"))
 
 pages.append(page("kaigo-kasuhara.html",
@@ -337,7 +390,7 @@ pages.append(page("kaigo-kasuhara.html",
 <blockquote>当事業所は、職員が安心して働ける環境を守るため、職員への暴力、暴言、性的な言動その他のハラスメント行為に対して組織として対応します。こうした行為があった場合は、事実を確認したうえで、ご本人・ご家族と話し合い、訪問体制の変更などをお願いすることがあります。それでもサービスの継続が困難な場合は、関係機関と相談のうえ、他の事業者のご紹介など必要な対応を行います。</blockquote>
 
 <h2>8. 書類を最短でそろえるには</h2>
-<p>基本方針・職員向け周知文・相談窓口のお知らせ・対応フローは、<a href="./#gen">無料の書類作成ツール</a>で業種に「介護・福祉」を選ぶだけで作成できます。介護向けの対応マニュアル、相談記録票、事実確認シート、警告文、研修スライドまでまとめて用意したい場合は<a href="pack.html">完全版パック</a>をご利用ください。職員研修の進め方は<a href="kasuhara-kenshu.html">カスハラ研修のやり方</a>、他業種の例は<a href="gyoshu.html">業種別の対策</a>にまとめています。</p>
+<p>基本方針・職員向け周知文・相談窓口のお知らせ・対応フローは、<a href="kasuhara-tool.html#gen">無料の書類作成ツール</a>で業種に「介護・福祉」を選ぶだけで作成できます。介護向けの対応マニュアル、相談記録票、事実確認シート、警告文、研修スライドまでまとめて用意したい場合は<a href="pack.html">完全版パック</a>をご利用ください。職員研修の進め方は<a href="kasuhara-kenshu.html">カスハラ研修のやり方</a>、他業種の例は<a href="gyoshu.html">業種別の対策</a>にまとめています。</p>
 <p class="note">※ 本ページは公表資料をもとにした一般的な解説で、個別の事案への適用を保証するものではありません。運営基準の改正は検討段階の内容を含むため、最新の告示・通知をご確認ください。書類はひな形として、必要に応じて社会保険労務士・弁護士にご確認ください。<br>参考:厚生労働省「事業主が職場における顧客等の言動に起因する問題に関して雇用管理上講ずべき措置等についての指針」(令和8年厚生労働省告示第51号)、厚生労働省「介護現場におけるハラスメント対策」(介護現場におけるハラスメント対策マニュアル 令和3年度改訂版ほか)、社会保障審議会介護給付費分科会資料「介護現場におけるハラスメント対策」(第263回 令和8年8月28日、第274回 令和8年11月6日)、東京都福祉局「介護事業所におけるカスタマーハラスメント対策について」。</p>""", updated="2026-12-09"))
 
 pages.append(page("inshoku-kasuhara.html",
@@ -401,7 +454,7 @@ pages.append(page("inshoku-kasuhara.html",
 <p>ガイドラインは、カスハラを「お客様と従業員の問題」にとどめず、<b>経営者が労務問題として捉える姿勢</b>を示すことを求めています。</p>
 
 <h2>7. 書類を最短でそろえるには</h2>
-<p>基本方針・従業員向け周知文・相談窓口のお知らせ・対応フローは、<a href="./#gen">無料の書類作成ツール</a>で業種に「飲食店」を選ぶだけで作成できます。対応マニュアル、相談記録票、事実確認シート、警告文、研修スライドまでまとめて用意したい場合は<a href="pack.html">完全版パック</a>をご利用ください。介護など他業種の例は<a href="gyoshu.html">業種別の対策</a>にまとめています。</p>
+<p>基本方針・従業員向け周知文・相談窓口のお知らせ・対応フローは、<a href="kasuhara-tool.html#gen">無料の書類作成ツール</a>で業種に「飲食店」を選ぶだけで作成できます。対応マニュアル、相談記録票、事実確認シート、警告文、研修スライドまでまとめて用意したい場合は<a href="pack.html">完全版パック</a>をご利用ください。介護など他業種の例は<a href="gyoshu.html">業種別の対策</a>にまとめています。</p>
 <p class="note">※ 本ページは公表資料をもとにした一般的な解説で、個別の事案への適用を保証するものではありません。「30分」「3回」はガイドラインが示す目安であり、法令上の基準ではありません。書類はひな形として、必要に応じて社会保険労務士・弁護士にご確認ください。<br>参考:厚生労働省「事業主が職場における顧客等の言動に起因する問題に関して雇用管理上講ずべき措置等についての指針」(令和8年厚生労働省告示第51号)、農林水産省「カスタマーハラスメント対策ガイドライン(飲食店向け)」(令和8年2月、同省ウェブサイト「飲食店におけるカスタマーハラスメント対策」掲載の詳細版・対応例動画)、農林水産省プレスリリース(令和8年2月27日)。</p>""", updated="2026-12-10"))
 
 pages.append(page("iryo-kasuhara.html",
@@ -464,7 +517,7 @@ pages.append(page("iryo-kasuhara.html",
 <p>表現は、応招義務の考え方や自院の実態にあわせて調整してください。「一切診療しません」など断定的な表現は避けるのが無難です。</p>
 
 <h2>8. 書類を最短でそろえるには</h2>
-<p>基本方針・職員向け周知文・相談窓口のお知らせ・対応フローは、<a href="./#gen">無料の書類作成ツール</a>で業種に「医療機関・薬局」を選ぶだけで作成できます。対応マニュアル、相談記録票、事実確認シート、警告文、研修スライドまでまとめて用意したい場合は<a href="pack.html">完全版パック</a>をご利用ください。介護・飲食など他業種の例は<a href="gyoshu.html">業種別の対策</a>、<a href="kaigo-kasuhara.html">介護事業所のカスハラ対策</a>にまとめています。</p>
+<p>基本方針・職員向け周知文・相談窓口のお知らせ・対応フローは、<a href="kasuhara-tool.html#gen">無料の書類作成ツール</a>で業種に「医療機関・薬局」を選ぶだけで作成できます。対応マニュアル、相談記録票、事実確認シート、警告文、研修スライドまでまとめて用意したい場合は<a href="pack.html">完全版パック</a>をご利用ください。介護・飲食など他業種の例は<a href="gyoshu.html">業種別の対策</a>、<a href="kaigo-kasuhara.html">介護事業所のカスハラ対策</a>にまとめています。</p>
 <p class="note">※ 本ページは公表資料をもとにした一般的な解説で、個別の事案への適用を保証するものではありません。診療を行わない判断は個別の事情によるため、必要に応じて弁護士等の専門家にご確認ください。書類はひな形です。<br>参考:厚生労働省「事業主が職場における顧客等の言動に起因する問題に関して雇用管理上講ずべき措置等についての指針」(令和8年厚生労働省告示第51号)、厚生労働省医政局地域医療計画課 事務連絡「労働施策の総合的な推進並びに労働者の雇用の安定及び職業生活の充実等に関する法律等の一部を改正する法律の施行(ハラスメント対策関係)に係る周知への御協力について(依頼)」(令和8年7月8日)、厚生労働省医政局長通知「応招義務をはじめとした診察治療の求めに対する適切な対応の在り方等について」(令和元年12月25日 医政発1225第4号)、厚生労働省「医療分野のカスタマーハラスメント対策について」(2040年に向けた看護職員の養成・確保の在り方に関する検討会 第5回資料4、令和8年9月14日)。</p>""", updated="2026-12-12"))
 
 pages.append(page("kasuhara-keikokubun.html",
@@ -547,7 +600,7 @@ pages.append(page("kasuhara-keikokubun.html",
 <li><b>判断に迷ったら専門家へ</b>:仮処分の申立てや損害賠償請求は弁護士に、社内体制は社会保険労務士に相談しましょう</li></ul>
 
 <h2>8. 様式をまとめてそろえるには</h2>
-<p>指針は、こうした対処方針を<b>あらかじめ定めて周知すること</b>を求めています。基本方針・従業員向け周知文・相談窓口のお知らせ・対応フローは<a href="./#gen">無料の書類作成ツール</a>で数分で作成できます。警告文・出入り禁止通知・録音録画告知の掲示文のWord様式に、相談記録票・事実確認シート・対応マニュアル・研修スライドまでまとめて用意したい場合は<a href="pack.html">完全版パック</a>をご利用ください。業種ごとの起こりやすい事例は<a href="gyoshu.html">業種別の対策</a>、飲食店の「30分・3回」の目安は<a href="inshoku-kasuhara.html">飲食店のカスハラ対策</a>にまとめています。</p>
+<p>指針は、こうした対処方針を<b>あらかじめ定めて周知すること</b>を求めています。基本方針・従業員向け周知文・相談窓口のお知らせ・対応フローは<a href="kasuhara-tool.html#gen">無料の書類作成ツール</a>で数分で作成できます。警告文・出入り禁止通知・録音録画告知の掲示文のWord様式に、相談記録票・事実確認シート・対応マニュアル・研修スライドまでまとめて用意したい場合は<a href="pack.html">完全版パック</a>をご利用ください。業種ごとの起こりやすい事例は<a href="gyoshu.html">業種別の対策</a>、飲食店の「30分・3回」の目安は<a href="inshoku-kasuhara.html">飲食店のカスハラ対策</a>にまとめています。</p>
 <p class="note">※ 本ページは公表資料をもとにした一般的な解説で、個別の事案への適用を保証するものではありません。例文はひな形であり、実際に送付する前に事実関係を確認し、必要に応じて弁護士・社会保険労務士にご確認ください。<br>参考:厚生労働省「事業主が職場における顧客等の言動に起因する問題に関して雇用管理上講ずべき措置等についての指針」(令和8年2月26日 厚生労働省告示第51号、令和8年10月1日適用)、刑法第130条(住居侵入等)、厚生労働省「カスタマーハラスメント対策企業マニュアル(令和8年度改訂版)」(令和8年9月10日)、旅館業法等の一部改正(令和5年12月13日施行)に関する自治体・厚生労働省の案内。</p>""", updated="2026-12-16"))
 
 pages.append(page("kasuhara-jorei.html",
@@ -596,13 +649,17 @@ pages.append(page("kasuhara-jorei.html",
 <li><b>「条例があるからお客様の要望を断ってよい」</b>→ 正当なクレームや要望はカスハラではありません。東京都・群馬県の条例も、顧客等の権利を不当に侵害しないよう留意することを定めています</li></ul>
 
 <h2>6. まずは国の指針10項目から</h2>
-<p>条例の地域かどうかにかかわらず、土台になるのは国の指針です。<a href="./#diag">無料の10項目診断</a>で現状を確認し、基本方針・従業員向け周知文・相談窓口のお知らせ・対応フローは<a href="./#gen">無料の書類作成ツール</a>で作成できます(基本方針には条例名を追記してお使いください)。相談記録票・対応マニュアル・研修スライド・警告文の様式までまとめてそろえたい場合は<a href="pack.html">完全版パック</a>をご利用ください。</p>
+<p>条例の地域かどうかにかかわらず、土台になるのは国の指針です。<a href="kasuhara-tool.html#diag">無料の10項目診断</a>で現状を確認し、基本方針・従業員向け周知文・相談窓口のお知らせ・対応フローは<a href="kasuhara-tool.html#gen">無料の書類作成ツール</a>で作成できます(基本方針には条例名を追記してお使いください)。相談記録票・対応マニュアル・研修スライド・警告文の様式までまとめてそろえたい場合は<a href="pack.html">完全版パック</a>をご利用ください。</p>
 <p class="note">※ 本ページは公表資料をもとにした一般的な解説で、個別の事案への適用を保証するものではありません。条例の内容は改正されることがあるため、最新の条文は各自治体の公式サイトでご確認のうえ、必要に応じて弁護士・社会保険労務士にご相談ください。<br>参考:厚生労働省「事業主が職場における顧客等の言動に起因する問題に関して雇用管理上講ずべき措置等についての指針」(令和8年厚生労働省告示第51号)、東京都「東京都カスタマー・ハラスメント防止条例Q&A」(令和7年3月)・東京都の条例成立に関する発表、労働政策研究・研修機構「ビジネス・レーバー・トレンド」2024年11月号、北海道 渡島総合振興局「北海道カスタマーハラスメント防止条例について」、群馬県労働政策課「カスタマーハラスメントの防止について」、愛知県カスタマーハラスメント防止条例(令和7年愛知県条例第34号)、埼玉県「埼玉県カスタマーハラスメント防止条例施行に向けて」(2026年5月)、桑名市「桑名市カスタマーハラスメント防止条例 逐条解説」(令和7年4月1日)、地方自治総合研究所「気になる地方自治トピックス」(2026年4月)。</p>""", updated="2026-12-19"))
 
-# sitemap / robots
-LASTMOD = "2026-12-19"  # 記事を更新したらこの日付も更新
-urls = "".join(f"<url><loc>{BASE}{'' if p=='index.html' else p}</loc><lastmod>{LASTMOD if (p in ARTICLES) else '2026-12-12' if p=='index.html' else '2026-12-07'}</lastmod></url>" for p in pages)
+# パート・有期シリーズと義務化カレンダー(本文は build_part.py)
+for p in build_part.P:
+    pages.append(page(p["fn"], p["title"], p["desc"], p["body"], updated=p.get("updated", "2026-12-22"),
+                      theme=p["theme"], raw=p.get("raw", False), scripts=p.get("scripts", "")))
+
+# sitemap / robots(lastmod は各ページの updated。本文を直したページだけ updated を新しくする)
+urls = "".join(f"<url><loc>{BASE}{'' if p=='index.html' else p}</loc><lastmod>{LASTMOD[p]}</lastmod></url>" for p in pages)
 open("sitemap.xml", "w").write(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>')
-open("robots.txt", "w").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n")
+open("robots.txt", "w").write(f"User-agent: *\nAllow: /\nDisallow: /_parts/\nSitemap: {BASE}sitemap.xml\n")
 open(".nojekyll", "w").write("")
 print(pages)
