@@ -30,7 +30,7 @@ const IT=[
  {k:"hosho",n:"永年勤続などの褒賞",lv:3,obj:"一定期間の勤続に報いるもの",f:"例:勤続10年で記念品と休暇3日",p:"例:対象外",r:"(勤続年数が同じ方に差がある場合は、その理由を具体的に書いてください)",w:"同じ期間勤めた方には、同じ褒賞が求められます(改正で新設)。"},
  {k:"kunren",n:"教育訓練",lv:2,obj:"仕事に必要な技能や知識を身につけるためのもの",f:"例:入社時研修3日、管理業務の研修",p:"例:入社時研修3時間(接客・レジ)",r:"担当する仕事の内容が異なるため、それぞれの仕事に必要な内容の研修を行っています。",w:"同じ仕事に必要な訓練は、同じように行う必要があります。"}];
 $("p_diff").innerHTML=DIFF.map((d,i)=>`<label class="check"><input type="checkbox" id="pd${i}"><span>${esc(d[0])}</span></label>`).join("");
-$("p_items").innerHTML=IT.map(t=>`<div class="pitem"><div class="phead"><b id="lb_${t.k}">${esc(t.n)}</b><select id="s_${t.k}" aria-labelledby="lb_${t.k}"><option value="none">制度がない(正社員にもない)</option><option value="same">正社員と同じ</option><option value="diff">違いがある</option></select></div><div class="pbody" id="b_${t.k}" hidden></div></div>`).join("");
+$("p_items").innerHTML=IT.map(t=>`<div class="pitem"><div class="phead"><b id="lb_${t.k}">${esc(t.n)}</b><select id="s_${t.k}" aria-labelledby="lb_${t.k}"><option value="none">制度がない・書かない</option><option value="same">正社員と同じ</option><option value="diff">違いがある</option></select></div><div class="pbody" id="b_${t.k}" hidden></div></div>`).join("");
 const full=()=>val("p_full","正社員");
 function reason(t){
   const ds=DIFF.filter((d,i)=>$("pd"+i).checked).map(d=>d[1]);

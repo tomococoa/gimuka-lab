@@ -6,7 +6,7 @@ HEAD = """<!DOCTYPE html>
 <html lang="ja"><head><script async src="https://www.googletagmanager.com/gtag/js?id=G-VL9S5NE377"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-VL9S5NE377');</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{url}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="{ogtype}"><meta property="og:url" content="{url}"><meta property="og:image" content="https://gimukalab.com/assets/ogp.png"><meta property="og:site_name" content="義務化対応ラボ"><meta property="og:locale" content="ja_JP"><meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="assets/style.css?v=1222">{ld}</head><body>
+<link rel="stylesheet" href="assets/style.css?v=1222b">{ld}</head><body>
 <header class="site"><div class="in"><a class="logo" href="./">義務化対応<span>ラボ</span></a><nav><a href="./#tools">無料ツール</a><a href="kasuhara-gimuka.html">カスハラ対策</a><a href="part-yuki-2026.html">パート・有期の待遇差</a><a href="gimuka-calendar.html">義務化カレンダー</a><a href="pack.html">書類パック</a></nav></div></header>
 <main>"""
 CTA = """<section class="cta"><h2>まずは無料で:指針10項目チェック&書類の自動作成</h2><p>基本方針・社内周知文・相談窓口のお知らせ・対応フローを、業種にあわせて数分で作成できます。入力内容は外部に送信されません。</p><a class="btn" href="kasuhara-tool.html#diag">無料で診断・作成する</a> <a class="btn buy" href="pack.html">完全版パックを見る</a></section>"""
