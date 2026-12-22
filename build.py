@@ -11,7 +11,7 @@ HEAD = """<!DOCTYPE html>
 <main>"""
 CTA = """<section class="cta"><h2>まずは無料で:指針10項目チェック&書類の自動作成</h2><p>基本方針・社内周知文・相談窓口のお知らせ・対応フローを、業種にあわせて数分で作成できます。入力内容は外部に送信されません。</p><a class="btn" href="kasuhara-tool.html#diag">無料で診断・作成する</a> <a class="btn buy" href="pack.html">完全版パックを見る</a></section>"""
 # パート・有期シリーズの案内。第2弾パックをBOOTHに出品したら PART_PACK_URL に商品ページを入れる(空の間は有料パックの案内を出さない)
-PART_PACK_URL = ""
+PART_PACK_URL = "https://gyomu-tmpl-lab.booth.pm/items/9479876"
 CTA_PART = """<section class="cta"><h2>待遇差の説明書を、無料で下書きまで</h2><p>待遇ごとに「違いがあるか」を選ぶだけで、説明書と労働条件通知書の追記文ができます。注意が必要な差には印がつきます。登録不要、入力内容は外部に送信されません。</p><a class="btn" href="taigusa-tool.html">無料で説明書を作成する</a>{pack}</section>"""
 FOOT = """{cta}</main><footer>義務化対応ラボは、中小企業・店舗の法改正対応をかんたんにするための情報サイトです。掲載情報は公表資料をもとに作成していますが、個別の判断は専門家にご相談ください。<br><a href="gimuka-calendar.html">中小企業の義務化カレンダー</a> / <a href="kasuhara-tool.html">カスハラ対策ツール</a> / <a href="taigusa-tool.html">待遇差の説明書ツール</a> / <a href="privacy.html">プライバシーポリシー・運営者情報</a><br>姉妹サイト:<a href="https://sumahodailab.com/">スマホ代ラボ(スマホ料金の比較・診断)</a> / <a href="https://tedorilabo.com/">手取りラボ(年収の手取り計算)</a></footer>{scripts}</body></html>"""
 
@@ -93,7 +93,7 @@ def page(fn, title, desc, body, cta=True, updated="2026-12-07", theme="kasuhara"
         html += '<article class="card">' + crumb + body + related_html(fn) + "</article>"
         block = CTA
         if theme == "part":
-            block = CTA_PART.format(pack=f' <a class="btn buy" href="{PART_PACK_URL}" rel="noopener">実務パックを見る</a>' if PART_PACK_URL else "")
+            block = CTA_PART.format(pack=f' <a class="btn buy" href="{PART_PACK_URL}" rel="noopener">実務パックを見る(BOOTH・3,980円)</a>' if PART_PACK_URL else "")
         elif theme is None:
             block = ""
     html += FOOT.format(cta=block if cta else "", scripts='<script src="assets/app.js?v=1222"></script>' + scripts)
@@ -206,7 +206,10 @@ pages.append(page("pack.html",
 <h2>こんな方に</h2>
 <ul><li>10月の義務化に間に合わず、まだ何も整えていない</li><li>無料のひな形を集めたが、相談後の対応や記録の様式がない</li><li>行政から報告を求められたときに「やっている証拠」を残したい</li></ul>
 <div class="row"><a class="btn buy" data-booth href="https://gyomu-tmpl-lab.booth.pm/items/9317655" rel="noopener">BOOTHで購入する(4,980円)</a></div>
-<p class="note">※ 書類はひな形です。自社の実態にあわせて調整し、必要に応じて社会保険労務士・弁護士にご確認ください。購入・決済はBOOTH(pixiv)上で行われます。</p>""", cta=False))
+<p class="note">※ 書類はひな形です。自社の実態にあわせて調整し、必要に応じて社会保険労務士・弁護士にご確認ください。購入・決済はBOOTH(pixiv)上で行われます。</p>
+<h2>ほかの書類パック</h2>
+<p><b>パート・有期の待遇差の説明 実務パック</b>(3,980円・全25ファイル):労働条件通知書、待遇差の説明書(ひな形と記入例6種)、点検シート、理由の文例集、想定問答、店長研修スライドのひな形集です。</p>
+<div class="row"><a class="btn buy" href="https://gyomu-tmpl-lab.booth.pm/items/9479876" rel="noopener">BOOTHで内容を見る</a> <a class="btn" href="part-yuki-2026.html">改正の解説を読む</a></div>""", cta=False, updated="2026-12-22"))
 
 pages.append(page("privacy.html", "プライバシーポリシー・運営者情報|義務化対応ラボ", "義務化対応ラボのプライバシーポリシーと運営者情報。",
  """<h1>プライバシーポリシー・運営者情報</h1>
