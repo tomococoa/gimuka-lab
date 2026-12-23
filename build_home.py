@@ -16,6 +16,7 @@ HOME_BODY = """<section class="hero">
 
 <section class="card" id="calendar"><h2>施行日で見る「いまやること」</h2>
 <table><tr><th>施行日</th><th>内容</th><th>対象</th></tr>
+<tr><td>2026年1月1日<br><span class="tag red">施行済み</span></td><td><a href="toriteki-hacchu.html">取適法(旧下請法):発注書の明示・手形払いの禁止・価格協議への対応</a></td><td>外注・業務委託をする会社(資本金か従業員数の基準に当たる場合)</td></tr>
 <tr><td>2026年10月1日<br><span class="tag red">施行済み</span></td><td><a href="kasuhara-gimuka.html">カスタマーハラスメント対策の義務化</a></td><td>労働者を1人でも雇う全事業主</td></tr>
 <tr><td>2026年10月1日<br><span class="tag red">施行済み</span></td><td><a href="kyushokusha-sekuhara.html">求職者等へのセクハラ防止措置の義務化</a></td><td>労働者を1人でも雇う全事業主</td></tr>
 <tr><td>2026年10月1日<br><span class="tag red">施行済み</span></td><td><a href="part-yuki-2026.html">パート・有期の労働条件通知書に、待遇差の説明を求められる旨を追記</a></td><td>パート・有期の人を雇う全事業主</td></tr>
@@ -39,6 +40,8 @@ HOME_BODY = """<section class="hero">
 <li><a href="kasuhara-jorei.html">自治体の条例と国の義務の違い</a></li>
 <li><a href="kaigo-kasuhara.html">介護事業所</a> / <a href="inshoku-kasuhara.html">飲食店</a> / <a href="iryo-kasuhara.html">医療機関</a>のカスハラ対策</li>
 <li><a href="kyushokusha-sekuhara.html">求職者等へのセクハラ防止措置</a></li></ul></section>
+<section class="card"><h2>取引・外注のルール</h2><ul class="links">
+<li><a href="toriteki-hacchu.html">取適法(旧下請法)で中小企業の発注側がやること</a></li></ul></section>
 </div>
 
 <section class="cta"><h2>記録や研修までまとめてそろえるなら</h2>
