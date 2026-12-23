@@ -5,7 +5,7 @@
 <a class="btn white" href="#diag">無料で診断する(1分)</a>
 </section>
 
-<div class="grid">
+<div class="grid facts3">
 <div class="pill"><b>対象</b>労働者を1人でも雇用する全事業主</div>
 <div class="pill"><b>根拠</b>改正労働施策総合推進法(2025年6月公布)</div>
 <div class="pill"><b>未対応のリスク</b>助言・指導・勧告、従わない場合は企業名公表の可能性</div>
@@ -40,21 +40,11 @@
 <span id="copied" class="note"></span>
 </div>
 <p class="note">※ 本ツールの書類はひな形です。実際の運用にあわせて調整し、必要に応じて社会保険労務士・弁護士にご確認ください。</p>
+<!--PACK-IN-->
 </div>
 </section>
 
-<section class="cta">
-<h2>指針10項目を「全部」そろえるなら:カスハラ対策 完全版パック</h2>
-<p>無料書類でカバーできるのは①②③の一部です。完全版パックは、相談対応・事実確認・被害者ケア・再発防止・悪質ケース対処・記録まで、10項目すべての実施に必要な書類をWord/Excel/PowerPointでまとめました。</p>
-<ul>
-<li>業種別カスハラ対応マニュアル(11業種)</li>
-<li>就業規則・ハラスメント防止規程への追記条文例</li>
-<li>相談記録票・事実確認シート・再発防止報告書(Excel)</li>
-<li>警告文・出入り禁止通知・録音告知の掲示文</li>
-<li>従業員研修スライド+理解度テスト、措置の実施記録台帳</li>
-</ul>
-<a class="btn buy" href="pack.html">完全版パックの内容を見る</a>
-</section>
+<!--PACK-->
 
 <section class="card">
 <h2>よくある質問</h2>

@@ -36,7 +36,8 @@ function diagnose(){
   const ng=CHECKS.map((c,i)=>$("c"+i).checked?null:c).filter(Boolean);
   const r=$("diagResult");
   if(ng.length===0){r.className="result good";r.innerHTML="<b>10項目すべて対応済みです。</b><br>実施した記録(周知日・研修記録・相談記録)を残しておくと、行政から報告を求められたときに安心です。";}
-  else{r.className="result bad";r.innerHTML=`<b>未対応:${ng.length}項目 / 10項目</b><ul>${ng.map(c=>`<li>${esc(c[1])}</li>`).join("")}</ul>下の「書類を自動作成」で、方針・周知文・相談窓口のお知らせ・対応フローを今すぐ作れます(無料)。`;}
+  else{r.className="result bad";r.innerHTML=`<b>未対応:${ng.length}項目 / 10項目</b><ul>${ng.map(c=>`<li>${esc(c[1])}</li>`).join("")}</ul><a href="#gen">下の「書類を自動作成」</a>で、方針・周知文・相談窓口のお知らせ・対応フローを今すぐ作れます(無料)。${ng.some(c=>/指針[④⑤⑥⑦⑧]/.test(c[1]))?`<br>④〜⑧で使う相談記録票・事実確認シート・警告文・研修スライドは、<a href="pack.html" data-cta="diag">有料の書類パック</a>に入っています。`:""}`;}
+  if(window.gtag) gtag("event","kasuhara_diagnose",{missing:ng.length});
   r.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
 
@@ -157,6 +158,7 @@ function generate(){
   $("tabs").innerHTML=Object.keys(LABEL).map(k=>`<button class="${k===CUR?"on":""}" onclick="show('${k}')">${LABEL[k]}</button>`).join("");
   show(CUR);
   $("out").scrollIntoView({behavior:"smooth"});
+  if(window.gtag) gtag("event","kasuhara_generate");
 }
 function show(k){CUR=k;$("doc").textContent=DOCS[k];[...$("tabs").children].forEach((b,i)=>b.className=Object.keys(LABEL)[i]===k?"on":"");}
 function copyDoc(){navigator.clipboard.writeText(DOCS[CUR]).then(()=>{$("copied").textContent="コピーしました";setTimeout(()=>$("copied").textContent="",2000)})}
@@ -172,4 +174,10 @@ document.addEventListener("DOMContentLoaded",()=>{
   renderChecks();
   const sel=$("ind"); if(sel){sel.innerHTML=Object.entries(INDUSTRIES).map(([k,v])=>`<option value="${k}">${v.name}</option>`).join("");}
   document.querySelectorAll("a[data-booth]").forEach(a=>a.href=BOOTH_URL);
+  // どの位置の案内が押されたかをアナリティクスに送る(個人の情報は送らない)
+  document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a[data-cta]");if(a&&window.gtag)gtag("event","cta_click",{place:a.dataset.cta,to:a.getAttribute("href"),from:location.pathname});});
+  // スマホ下部の案内:少し読み進めたら出し、フッターでは隠す
+  const bar=$("mbar"),ft=document.querySelector("footer.site");
+  if(bar&&ft){let end=false;const up=()=>bar.classList.toggle("on",scrollY>500&&!end);
+    new IntersectionObserver(x=>{end=x[0].isIntersecting;up()}).observe(ft);addEventListener("scroll",up,{passive:true});}
 });

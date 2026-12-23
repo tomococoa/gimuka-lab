@@ -3,6 +3,8 @@
 SRC = """参考:厚生労働省「同一労働同一賃金特集ページ」掲載の令和8年改正資料(リーフレット「パートタイム・有期雇用労働者に関するルールが変わります」、同一労働同一賃金ガイドライン 新旧対照表、ガイドライン及び雇用管理指針に関するQ&A、令和8年厚生労働省令第87号、令和8年厚生労働省告示第202号・第203号、令和8年6月29日付け施行通達の一部改正)"""
 NOTE = """<p class="note">※ 本ページは公表資料をもとにした一般的な解説です。待遇差が不合理かどうかは、最終的に個別の事情をもとに裁判所などで判断されます。迷う場合は、都道府県労働局の雇用環境・均等部(室)や働き方改革推進支援センター(いずれも無料)、社会保険労務士・弁護士にご相談ください。<br>""" + SRC + """。</p>"""
 
+import build_ui as ui
+
 P = []
 
 # ------------------------------------------------------------------ 1. 解説(柱になる記事)
@@ -238,10 +240,10 @@ P.append(dict(fn="part-teate.html", theme="part",
 """ + NOTE))
 
 # ------------------------------------------------------------------ 5. ツール
-P.append(dict(fn="taigusa-tool.html", theme="tool", raw=True,
+P.append(dict(fn="taigusa-tool.html", theme="tool", raw=True, updated="2026-12-24",
  title="待遇差の説明書を無料で自動作成|パート・有期 労働条件通知書の追記文つき(2026年10月対応)|義務化対応ラボ",
  desc="パート・有期と正社員の待遇差の説明書を、質問に答えるだけで自動作成。賞与・手当・休暇ごとの理由の文例、注意が必要な差の表示、労働条件通知書の追記文つき。登録不要・入力内容は送信されません。",
- scripts='<script src="assets/part.js?v=1222c"></script>',
+ scripts='<script src="assets/part.js?v=1224a"></script>',
  body="""<section class="hero"><span class="badge">2026年10月1日施行の改正に対応</span>
 <h1>待遇差の説明書を無料で自動作成<br>(パート・有期雇用)</h1>
 <p>待遇ごとに「正社員と違いがあるか」を選ぶだけで、説明書の下書きと、労働条件通知書に足す一文ができます。ガイドラインに照らして注意が必要な差には印がつきます。</p>
@@ -277,9 +279,10 @@ P.append(dict(fn="taigusa-tool.html", theme="tool", raw=True,
 <div class="doc paper" id="p_doc"></div>
 <div class="row no-print"><button class="btn" id="p_word">Wordで保存</button><button class="btn ghost" id="p_copy">コピー</button><button class="btn ghost" id="p_print">印刷・PDF</button><span id="p_msg" class="note"></span></div>
 <p class="note">※ ひな形です。書いた理由が事実と合っているかを必ず確かめ、必要に応じて労働局や社会保険労務士・弁護士にご相談ください。このツールは待遇差が適法かどうかを判定するものではありません。</p>
+<!--PACK-IN-->
 </section>
 
-<section class="cta"><h2>点検から当日の説明までそろえるなら</h2><p>有料の「パート・有期の待遇差の説明 実務パック」は、説明書の記入例6種、24項目の点検シート、理由の文例集、想定問答、店長研修スライドなど25ファイルのひな形集です(3,980円)。</p><a class="btn buy" href="https://gyomu-tmpl-lab.booth.pm/items/9479876" rel="noopener">実務パックを見る(BOOTH)</a></section>
+<!--PACK-->
 
 <section class="card"><h2>使う前に知っておきたいこと</h2>
 <h3>Q. この説明書は必ず渡さないといけませんか?</h3>
@@ -288,7 +291,7 @@ P.append(dict(fn="taigusa-tool.html", theme="tool", raw=True,
 <p>説明の義務は求められたときに生じますが、改正された指針では、契約更新のときなどに待遇差をまとめた資料を渡し、説明を求められることを知らせるのが望ましいとされています。</p>
 <h3>Q. 理由の書き方が分かりません</h3>
 <p><a href="taigusa-setsumeisho.html">理由の例文とNG例</a>と、<a href="part-teate.html">待遇差の早見表20項目</a>をご覧ください。改正の全体像は<a href="part-yuki-2026.html">パート・有期の改正の解説</a>にまとめています。</p></section>
-"""))
+""".replace("<!--PACK-->", ui.packs_one("part", "tool")).replace("<!--PACK-IN-->", ui.after_tool("part"))))
 
 # ------------------------------------------------------------------ 6. カレンダー
 CAL = [

@@ -2,18 +2,8 @@
 import re, json
 BASE = "https://gimukalab.com/"
 
-HEAD = """<!DOCTYPE html>
-<html lang="ja"><head><script async src="https://www.googletagmanager.com/gtag/js?id=G-VL9S5NE377"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-VL9S5NE377');</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{url}">
-<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="{ogtype}"><meta property="og:url" content="{url}"><meta property="og:image" content="https://gimukalab.com/assets/ogp.png"><meta property="og:site_name" content="義務化対応ラボ"><meta property="og:locale" content="ja_JP"><meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="assets/style.css?v=1222b">{ld}</head><body>
-<header class="site"><div class="in"><a class="logo" href="./">義務化対応<span>ラボ</span></a><nav><a href="./#tools">無料ツール</a><a href="kasuhara-gimuka.html">カスハラ対策</a><a href="part-yuki-2026.html">パート・有期の待遇差</a><a href="gimuka-calendar.html">義務化カレンダー</a><a href="pack.html">書類パック</a></nav></div></header>
-<main>"""
-CTA = """<section class="cta"><h2>まずは無料で:指針10項目チェック&書類の自動作成</h2><p>基本方針・社内周知文・相談窓口のお知らせ・対応フローを、業種にあわせて数分で作成できます。入力内容は外部に送信されません。</p><a class="btn" href="kasuhara-tool.html#diag">無料で診断・作成する</a> <a class="btn buy" href="pack.html">完全版パックを見る</a></section>"""
-# パート・有期シリーズの案内。第2弾パックをBOOTHに出品したら PART_PACK_URL に商品ページを入れる(空の間は有料パックの案内を出さない)
-PART_PACK_URL = "https://gyomu-tmpl-lab.booth.pm/items/9479876"
-CTA_PART = """<section class="cta"><h2>待遇差の説明書を、無料で下書きまで</h2><p>待遇ごとに「違いがあるか」を選ぶだけで、説明書と労働条件通知書の追記文ができます。注意が必要な差には印がつきます。登録不要、入力内容は外部に送信されません。</p><a class="btn" href="taigusa-tool.html">無料で説明書を作成する</a>{pack}</section>"""
-FOOT = """{cta}</main><footer>義務化対応ラボは、中小企業・店舗の法改正対応をかんたんにするための情報サイトです。掲載情報は公表資料をもとに作成していますが、個別の判断は専門家にご相談ください。<br><a href="gimuka-calendar.html">中小企業の義務化カレンダー</a> / <a href="kasuhara-tool.html">カスハラ対策ツール</a> / <a href="taigusa-tool.html">待遇差の説明書ツール</a> / <a href="privacy.html">プライバシーポリシー・運営者情報</a><br>姉妹サイト:<a href="https://sumahodailab.com/">スマホ代ラボ(スマホ料金の比較・診断)</a> / <a href="https://tedorilabo.com/">手取りラボ(年収の手取り計算)</a></footer>{scripts}</body></html>"""
+import build_ui as ui
+PART_PACK_URL = ui.PACKS["part"]["booth"]
 
 # 記事の一覧(「あわせて読みたい」の候補)。新しい記事を作ったらここに1行足す。
 ARTICLES = {
@@ -54,7 +44,7 @@ RELATED = {
     "toriteki-hacchu.html": ["gimuka-calendar.html", "part-yuki-2026.html", "kasuhara-gimuka.html"],
 }
 DEFAULT_RELATED = ["kasuhara-gimuka.html", "gyoshu.html", "kasuhara-kenshu.html", "kyushokusha-sekuhara.html"]
-NO_RELATED = {"index.html", "pack.html", "privacy.html", "kasuhara-tool.html", "taigusa-tool.html"}
+NO_RELATED = {"index.html", "pack.html", "pack-taigu.html", "privacy.html", "kasuhara-tool.html", "taigusa-tool.html"}
 
 def related_html(fn):
     if fn in NO_RELATED:
@@ -68,8 +58,10 @@ PART_PAGES = {"part-yuki-2026.html", "part-tsuchisho.html", "taigusa-setsumeisho
 LASTMOD = {}  # ページごとの更新日(sitemap.xml 用。page() の updated がそのまま入る)
 SITE_NAME = "義務化対応ラボ"
 
-def page(fn, title, desc, body, cta=True, updated="2026-12-07", theme="kasuhara", raw=False, ld=None, scripts=""):
-    """raw=True はトップ・ツール用(本文を記事の枠に入れない)。theme="part" はパート・有期シリーズの案内を付ける。"""
+def page(fn, title, desc, body, cta=True, updated="2026-12-07", theme="kasuhara", raw=False, ld=None, scripts="", bar=None):
+    """raw=True はトップ・ツール・パック紹介用(本文を記事の枠に入れない)。theme は "kasuhara" / "part" / None で、
+    記事の途中・横・下・スマホ下部に出す書類パックの案内が変わる(None は両方のパックを下に出す)。cta=False は案内を付けない。
+    bar はスマホ下部の案内のテーマ(raw のページだけ指定)。bar="buy:kasuhara" はBOOTHへ直接のボタン。"""
     url = BASE + ("" if fn == "index.html" else fn)
     if ld is None:
         name = title.split("|")[0]
@@ -85,33 +77,41 @@ def page(fn, title, desc, body, cta=True, updated="2026-12-07", theme="kasuhara"
         ld.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": SITE_NAME, "item": BASE},
             {"@type": "ListItem", "position": 2, "name": name, "item": url}]})
-    html = HEAD.format(title=title, desc=desc, url=url, ogtype="website" if raw else "article",
+    html = ui.HEAD.format(title=title, desc=desc, url=url, ogtype="website" if raw else "article", maincls=' class="full"' if raw else "",
                        ld="".join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False) + "</script>" for x in ld))
+    block = mbar = ""
     if raw:
         html += body
-        block = ""
+        if bar:
+            mbar = ui.mobile_bar(bar.split(":")[-1], buy=bar.startswith("buy:"))
     else:
         crumb = f'<p class="crumb"><a href="./">トップ</a> &gt; {title.split("|")[0]}</p>'
-        html += '<article class="card">' + crumb + body + related_html(fn) + "</article>"
-        block = CTA
-        if theme == "part":
-            block = CTA_PART.format(pack=f' <a class="btn buy" href="{PART_PACK_URL}" rel="noopener">実務パックを見る(BOOTH・3,980円)</a>' if PART_PACK_URL else "")
-        elif theme is None:
-            block = ""
-    html += FOOT.format(cta=block if cta else "", scripts='<script src="assets/app.js?v=1222"></script>' + scripts)
+        html += ui.layout_article(fn, body, theme, crumb, related_html(fn), plain=not cta)
+        if cta:
+            block, mbar = ui.bottom_cta(theme), ui.mobile_bar(theme)
+    html += ui.FOOT.format(cta=block, bar=mbar, scripts=f'<script src="assets/app.js?v={ui.JS_V}"></script>' + scripts)
     open(fn, "w", encoding="utf-8").write(html)
     LASTMOD[fn] = updated
     return fn
 
-import build_home, build_part
+import build_home, build_part, build_pack_pages
+
+def pack_ld(fn, name):
+    """パック紹介ページの構造化データ(ツールではないので WebPage とパンくずにする)"""
+    return [{"@context": "https://schema.org", "@type": "WebPage", "name": name, "url": BASE + fn, "inLanguage": "ja",
+             "isPartOf": {"@type": "WebSite", "name": SITE_NAME, "url": BASE}},
+            {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+             {"@type": "ListItem", "position": 1, "name": SITE_NAME, "item": BASE},
+             {"@type": "ListItem", "position": 2, "name": name, "item": BASE + fn}]}]
+
 pages = []
 pages.append(page("index.html", "中小企業の義務化対応 無料ツールとひな形|カスハラ対策・パート有期の待遇差の説明|義務化対応ラボ",
  "カスハラ対策、パート・有期の待遇差の説明、求職者等へのセクハラ防止など、中小企業・店舗に義務づけられた対応を無料の診断と書類の自動作成でサポート。施行日の一覧と文例つき。登録不要。",
- build_home.HOME_BODY, cta=False, updated="2026-12-23", raw=True,
+ build_home.home_body(ARTICLES), cta=False, updated="2026-12-24", raw=True,
  ld=[{"@context": "https://schema.org", "@type": "WebSite", "name": SITE_NAME, "url": BASE, "inLanguage": "ja"}]))
 pages.append(page("kasuhara-tool.html", "カスハラ対策 基本方針・社内周知文のひな形を無料で自動作成|指針10項目の診断つき|義務化対応ラボ",
  "2026年10月1日から全事業主の義務になったカスハラ対策。指針10項目の無料チェックと、基本方針・社内周知文・相談窓口のお知らせ・対応フローを11業種別に自動作成。登録不要・入力内容は送信されません。",
- build_home.kasuhara_tool_body(), cta=False, updated="2026-12-22", raw=True,
+ build_home.kasuhara_tool_body(), cta=False, updated="2026-12-24", raw=True,
  ld=[json.load(open("_parts/kasuhara-faq.json", encoding="utf-8"))]))
 
 pages.append(page("kasuhara-gimuka.html",
@@ -186,32 +186,11 @@ pages.append(page("gyoshu.html",
 pages.append(page("pack.html",
  "カスハラ対策 完全版パック(指針10項目対応・11業種・Word/Excel/PowerPoint)|義務化対応ラボ",
  "カスハラ対策義務化の指針10項目に対応する書類一式。業種別対応マニュアル、規程の追記条文例、相談記録票、警告文、研修スライドなど。",
- """<h1>カスハラ対策 完全版パック</h1>
-<p class="lead">指針10項目の「実施」と「記録」に必要な書類を、すぐ使える形でまとめました。社名を入れて印刷・配布するだけで使えます。</p>
-<div class="grid">
-<div class="pill"><b>価格</b>4,980円(税込)・買い切り</div>
-<div class="pill"><b>形式</b>Word / Excel / PowerPoint(ダウンロード)</div>
-<div class="pill"><b>対象</b>中小企業・店舗・医療介護(購入した事業所内での利用)</div>
-</div>
-<h2>収録内容</h2>
-<table><tr><th>書類</th><th>指針の対応項目</th></tr>
-<tr><td>カスハラ対策基本方針(社外公表版・掲示版)</td><td>①</td></tr>
-<tr><td>業種別 カスハラ対応マニュアル(11業種/判断基準・対応トーク・打ち切り基準)</td><td>②④⑤</td></tr>
-<tr><td>就業規則・ハラスメント防止規程への追記条文例</td><td>①⑨⑩</td></tr>
-<tr><td>相談窓口設置要領・相談窓口担当者向け対応手順</td><td>③④⑨</td></tr>
-<tr><td>カスハラ相談・対応記録票/事実確認シート(Excel)</td><td>⑤</td></tr>
-<tr><td>被害従業員へのケア チェックリスト</td><td>⑥</td></tr>
-<tr><td>再発防止報告書(Excel)</td><td>⑦</td></tr>
-<tr><td>悪質ケース対処:警告文・出入り禁止通知・録音録画告知の掲示文(<a href="kasuhara-keikokubun.html">書き方の解説</a>)</td><td>⑧</td></tr>
-<tr><td>従業員研修スライド(PowerPoint)+理解度テスト</td><td>②④ 望ましい取組</td></tr>
-<tr><td>措置実施記録台帳(いつ・誰に・何を周知/研修したか)</td><td>①〜⑩の証跡</td></tr></table>
-<h2>こんな方に</h2>
-<ul><li>10月の義務化に間に合わず、まだ何も整えていない</li><li>無料のひな形を集めたが、相談後の対応や記録の様式がない</li><li>行政から報告を求められたときに「やっている証拠」を残したい</li></ul>
-<div class="row"><a class="btn buy" data-booth href="https://gyomu-tmpl-lab.booth.pm/items/9317655" rel="noopener">BOOTHで購入する(4,980円)</a></div>
-<p class="note">※ 書類はひな形です。自社の実態にあわせて調整し、必要に応じて社会保険労務士・弁護士にご確認ください。購入・決済はBOOTH(pixiv)上で行われます。</p>
-<h2>ほかの書類パック</h2>
-<p><b>パート・有期の待遇差の説明 実務パック</b>(3,980円・全25ファイル):労働条件通知書、待遇差の説明書(ひな形と記入例6種)、点検シート、理由の文例集、想定問答、店長研修スライドのひな形集です。</p>
-<div class="row"><a class="btn buy" href="https://gyomu-tmpl-lab.booth.pm/items/9479876" rel="noopener">BOOTHで内容を見る</a> <a class="btn" href="part-yuki-2026.html">改正の解説を読む</a></div>""", cta=False, updated="2026-12-22"))
+ build_pack_pages.KASUHARA, cta=False, updated="2026-12-24", raw=True, bar="buy:kasuhara", ld=pack_ld("pack.html", "カスハラ対策 完全版パック")))
+pages.append(page("pack-taigu.html",
+ "パート・有期の待遇差の説明 実務パック(説明書・労働条件通知書・点検シート 全25ファイル)|義務化対応ラボ",
+ "2026年10月改正に対応した、パート・有期の待遇差を説明するための書類一式。労働条件通知書、説明書のひな形と記入例6種、24項目の点検シート、理由の文例集、想定問答、店長研修スライド。中身の見本つき。",
+ build_pack_pages.TAIGU, cta=False, updated="2026-12-24", raw=True, bar="buy:part", ld=pack_ld("pack-taigu.html", "パート・有期の待遇差の説明 実務パック")))
 
 pages.append(page("privacy.html", "プライバシーポリシー・運営者情報|義務化対応ラボ", "義務化対応ラボのプライバシーポリシーと運営者情報。",
  """<h1>プライバシーポリシー・運営者情報</h1>
@@ -751,7 +730,7 @@ pages.append(page("toriteki-hacchu.html",
 # パート・有期シリーズと義務化カレンダー(本文は build_part.py)
 for p in build_part.P:
     pages.append(page(p["fn"], p["title"], p["desc"], p["body"], updated=p.get("updated", "2026-12-22"),
-                      theme=p["theme"], raw=p.get("raw", False), scripts=p.get("scripts", "")))
+                      theme=p["theme"], raw=p.get("raw", False), scripts=p.get("scripts", ""), bar=p.get("bar")))
 
 # sitemap / robots(lastmod は各ページの updated。本文を直したページだけ updated を新しくする)
 urls = "".join(f"<url><loc>{BASE}{'' if p=='index.html' else p}</loc><lastmod>{LASTMOD[p]}</lastmod></url>" for p in pages)
