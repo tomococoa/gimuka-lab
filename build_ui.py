@@ -19,7 +19,7 @@ HEAD = """<!DOCTYPE html>
 FOOT = """{cta}</main><footer class="site"><div class="in"><div class="fcols">
 <div><a class="logo" href="./"><img src="assets/icon.svg" alt="" width="26" height="26">義務化対応<span>ラボ</span></a><p>中小企業・店舗の法改正対応をかんたんにするための民間の情報サイトです。国や自治体が運営するサイトではありません。掲載情報は公表資料をもとに作成していますが、個別の判断は専門家にご相談ください。</p></div>
 <div><b>無料ツール</b><a href="kasuhara-tool.html">カスハラ対策の診断・書類作成</a><a href="taigusa-tool.html">待遇差の説明書の作成</a><a href="gimuka-calendar.html">中小企業の義務化カレンダー</a></div>
-<div><b>書類パック</b><a href="pack.html">カスハラ対策 完全版パック</a><a href="pack-taigu.html">待遇差の説明 実務パック</a><a href="pack-sekuhara.html">求職者等セクハラ防止パック</a></div>
+<div><b>書類パック</b><a href="pack.html">カスハラ対策 完全版パック</a><a href="pack-taigu.html">待遇差の説明 実務パック</a><a href="pack-sekuhara.html">求職者等セクハラ防止パック</a><a href="https://gyomu-tmpl-lab.booth.pm/items/9578589" rel="noopener">事務所向け 商用ライセンス版</a></div>
 <div><b>サイトについて</b><a href="privacy.html">プライバシーポリシー・運営者情報</a><a href="https://sumahodailab.com/">姉妹サイト:スマホ代ラボ(スマホ料金の比較・診断)</a><a href="https://tedorilabo.com/">姉妹サイト:手取りラボ(年収の手取り計算)</a></div>
 </div></div></footer>{bar}{scripts}</body></html>"""
 
@@ -93,9 +93,12 @@ def pack_card(key, where, h="h3"):
 <div class="pbody"><{h}>{p['name']}</{h}><p>{p['lead']}</p><ul class="ticks">{li}</ul>
 <div class="pbuy"><p class="price"><b>{p['price']}</b><span>税込・買い切り / 全{p['files']}ファイル</span></p><a class="btn buy" href="{p['page']}" data-cta="{where}">中身の見本を見る</a></div></div></div>"""
 
+LICENSE_URL = "https://gyomu-tmpl-lab.booth.pm/items/9578589"  # 第4弾 商用ライセンス版(BOOTH)
+
 def packs_section(where, title, lead):
     return f"""<section class="band packs" id="packs"><div class="in"><h2 class="big">{title}</h2><p class="blead">{lead}</p>
 <div class="pgrid">{"".join(pack_card(k, where) for k in PACKS)}</div>
+<p class="center">社会保険労務士・コンサルタントの事務所向けに、3つのパックを顧問先へ提供できる<a href="{LICENSE_URL}" rel="noopener" data-cta="{where}-license">商用ライセンス版(29,800円)</a>もあります。</p>
 <p class="note center">書類パックは義務化対応ラボが作成し、BOOTHで販売している有料のひな形集です。内容は自社に合わせて直してお使いください。</p></div></section>"""
 
 def inline_pack(fn, theme):
