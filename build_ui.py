@@ -13,13 +13,13 @@ HEAD = """<!DOCTYPE html>
 <header class="site"><div class="in"><a class="logo" href="./"><img src="assets/icon.svg" alt="" width="30" height="30">義務化対応<span>ラボ</span></a>
 <nav class="gnav" aria-label="メインメニュー"><a href="./#tools">無料ツール</a><a href="kasuhara-gimuka.html">カスハラ対策</a><a href="part-yuki-2026.html">待遇差の説明</a><a href="gimuka-calendar.html">義務化カレンダー</a></nav>
 <a class="hbtn" href="./#packs" data-cta="header">書類パック</a>
-<details class="mnav"><summary aria-label="メニューを開く"><i></i><i></i><i></i></summary><nav aria-label="メニュー"><a href="./#tools">無料ツール</a><a href="kasuhara-gimuka.html">カスハラ対策の解説</a><a href="part-yuki-2026.html">パート・有期の待遇差の解説</a><a href="toriteki-hacchu.html">取適法(旧下請法)の解説</a><a href="gimuka-calendar.html">義務化カレンダー</a><a href="pack.html">カスハラ対策 完全版パック</a><a href="pack-taigu.html">待遇差の説明 実務パック</a></nav></details></div></header>
+<details class="mnav"><summary aria-label="メニューを開く"><i></i><i></i><i></i></summary><nav aria-label="メニュー"><a href="./#tools">無料ツール</a><a href="kasuhara-gimuka.html">カスハラ対策の解説</a><a href="part-yuki-2026.html">パート・有期の待遇差の解説</a><a href="toriteki-hacchu.html">取適法(旧下請法)の解説</a><a href="gimuka-calendar.html">義務化カレンダー</a><a href="pack.html">カスハラ対策 完全版パック</a><a href="pack-taigu.html">待遇差の説明 実務パック</a><a href="pack-sekuhara.html">求職者等セクハラ防止パック</a></nav></details></div></header>
 <main{maincls}>"""
 
 FOOT = """{cta}</main><footer class="site"><div class="in"><div class="fcols">
 <div><a class="logo" href="./"><img src="assets/icon.svg" alt="" width="26" height="26">義務化対応<span>ラボ</span></a><p>中小企業・店舗の法改正対応をかんたんにするための民間の情報サイトです。国や自治体が運営するサイトではありません。掲載情報は公表資料をもとに作成していますが、個別の判断は専門家にご相談ください。</p></div>
 <div><b>無料ツール</b><a href="kasuhara-tool.html">カスハラ対策の診断・書類作成</a><a href="taigusa-tool.html">待遇差の説明書の作成</a><a href="gimuka-calendar.html">中小企業の義務化カレンダー</a></div>
-<div><b>書類パック</b><a href="pack.html">カスハラ対策 完全版パック</a><a href="pack-taigu.html">待遇差の説明 実務パック</a></div>
+<div><b>書類パック</b><a href="pack.html">カスハラ対策 完全版パック</a><a href="pack-taigu.html">待遇差の説明 実務パック</a><a href="pack-sekuhara.html">求職者等セクハラ防止パック</a></div>
 <div><b>サイトについて</b><a href="privacy.html">プライバシーポリシー・運営者情報</a><a href="https://sumahodailab.com/">姉妹サイト:スマホ代ラボ(スマホ料金の比較・診断)</a><a href="https://tedorilabo.com/">姉妹サイト:手取りラボ(年収の手取り計算)</a></div>
 </div></div></footer>{bar}{scripts}</body></html>"""
 
@@ -33,6 +33,10 @@ IMG = {  # assets/img の見本画像(作り方は gimuka-assets/build_site_imag
     "t-notice": (680, 983, "労働条件通知書の記入例の見本"),
     "t-check": (860, 395, "待遇差点検シート(Excel)の見本"),
     "t-slide": (760, 428, "店長研修スライドの見本"),
+    "s-rule": (680, 983, "採用活動等における行動ルールの見本"),
+    "s-notice": (680, 983, "求職者へのお知らせ文例集の見本"),
+    "s-ledger": (860, 356, "求職者等からのセクハラ相談 記録票(Excel)の見本"),
+    "s-slide": (760, 428, "面接官・リクルーター研修スライドの見本"),
 }
 
 def img(key, cls="", eager=False, alt=None):
@@ -50,6 +54,10 @@ PACKS = {
         booth="https://gyomu-tmpl-lab.booth.pm/items/9479876", attr="", imgs=("t-check", "t-notice", "t-example"),
         lead="「正社員と何が違うのですか」と聞かれたとき、資料を見せて説明できる状態をつくる一式です。",
         items=["説明書のひな形と、業種・雇用形態別の記入例6種(Word)", "新しい明示事項が入った労働条件通知書(Word)", "24項目の点検シート。判定の目安は自動で表示(Excel)", "理由の文例集・想定問答20・店長研修スライド"]),
+    "sekuhara": dict(page="pack-sekuhara.html", name="求職者等セクハラ防止 規程・周知文パック", price="1,980円", files=12,
+        booth="https://gyomu-tmpl-lab.booth.pm/items/9578487", attr="", imgs=("s-slide", "s-notice", "s-rule"),
+        lead="面接・インターン・OB/OG訪問のルールを決めて、社員と応募者の両方に知らせるための一式です。",
+        items=["採用活動等における行動ルール(時間・場所・体制・連絡手段)(Word)", "求職者向けお知らせ文例5種・OB/OG訪問の届出書(Word)", "規程の追記条文例・窓口対応マニュアル(Word)", "相談記録票・台帳(Excel)、面接官研修スライド9枚(PowerPoint)"]),
 }
 
 # 記事の途中に入れる案内。(見本画像, 見出し, 本文)。見出しは「その記事を読んでいる人の次の手間」に合わせる。
@@ -62,7 +70,7 @@ HOOKS = {
     "iryo-kasuhara.html": ("k-manual", "医療機関・薬局用の対応マニュアルが入っています", "判断基準と対応トークのマニュアルに、院内掲示文、録音・録画の告知文、相談記録票をあわせた書類一式です。"),
     "kasuhara-keikokubun.html": ("k-warning", "警告文と出入り禁止通知を、Wordのまま使う", "〔 〕に日付と事実を入れて仕上げる文書テンプレートです。出す前の記録に使う相談記録票と事実確認シートも入っています。"),
     "kasuhara-jorei.html": ("k-ledger", "「いつ、誰に、何をしたか」を1枚に残す", "指針の10項目ごとに、実施日と証跡の保管場所を書き込む記録台帳(Excel)が入っています。方針、マニュアル、研修もまとめてそろいます。"),
-    "kyushokusha-sekuhara.html": ("k-policy", "同じ日に義務になったカスハラ対策は、もう済みましたか?", "カスハラ対策の方針、11業種のマニュアル、相談記録票、研修スライドを20ファイルにまとめた書類パックがあります。"),
+    "kyushokusha-sekuhara.html": ("s-rule", "③の「採用活動のルール」を、Wordで1枚に", "時間・場所・体制・連絡手段・OB/OG訪問のルール、採用ページや面接案内に載せるお知らせ文例5種、規程の追記条文例、面接官研修スライドまで12ファイルです。"),
     "part-yuki-2026.html": ("t-example", "4月の契約更新までに使う書類を、まとめてそろえる", "新しい明示事項が入った通知書、説明書の記入例6種、点検シート、当日の想定問答まで25ファイルです。進め方ガイドの順に使えます。"),
     "part-tsuchisho.html": ("t-notice", "新しい一文が入った労働条件通知書を、Wordで", "パート・有期用の通知書と記入例に加えて、渡しそびれた人への別紙、契約更新時のお知らせ、掲示用の周知文が入っています。"),
     "taigusa-setsumeisho.html": ("t-example", "自社に近い記入例を見ながら書けます", "飲食、小売、介護、事務の契約社員、製造・倉庫、定年後再雇用の6種類です。避けたい言い方と直し方がわかる、理由の文例集もついています。"),
@@ -71,6 +79,7 @@ HOOKS = {
 DEFAULT_HOOK = {
     "kasuhara": ("k-manual", "記録や研修の書類まで、まとめてそろえる", "11業種の対応マニュアル、相談記録票、警告文、研修スライドなど、Word / Excel / PowerPointの20ファイルです。"),
     "part": ("t-example", "説明書の記入例から当日の問答まで、まとめてそろえる", "労働条件通知書、説明書の記入例6種、点検シート、想定問答、店長研修スライドの25ファイルです。"),
+    "sekuhara": ("s-notice", "求職者へのお知らせ文を、そのまま使える形で", "採用ページ・案内メール・インターン初日・OB/OG訪問・大学向けの5種類です。行動ルールや規程の追記条文例もまとめています。"),
 }
 
 def fan(keys, eager=False):
@@ -86,7 +95,7 @@ def pack_card(key, where, h="h3"):
 
 def packs_section(where, title, lead):
     return f"""<section class="band packs" id="packs"><div class="in"><h2 class="big">{title}</h2><p class="blead">{lead}</p>
-<div class="pgrid">{pack_card('kasuhara', where)}{pack_card('part', where)}</div>
+<div class="pgrid">{"".join(pack_card(k, where) for k in PACKS)}</div>
 <p class="note center">書類パックは義務化対応ラボが作成し、BOOTHで販売している有料のひな形集です。内容は自社に合わせて直してお使いください。</p></div></section>"""
 
 def inline_pack(fn, theme):
@@ -98,12 +107,13 @@ def inline_pack(fn, theme):
 
 FREE = {
     "kasuhara": ("kasuhara-tool.html#gen", "無料で方針・周知文を作る", "まずは無料で、基本方針と周知文から", "業種を選んで会社名を入れると、基本方針、社内周知文、相談窓口のお知らせ、対応フローの4種類ができます。登録不要で、入力内容は外部に送信されません。"),
+    "sekuhara": ("kyushokusha-sekuhara.html#s5", "無料でチェックする", "まずは無料で、11項目のセルフチェックから", "指針の11項目のうち、自社でできていないものが分かります。登録不要で、入力内容は外部に送信されません。"),
     "part": ("taigusa-tool.html", "無料で説明書を作る", "まずは無料で、説明書の下書きから", "待遇ごとに「違いがあるか」を選ぶと、説明書と労働条件通知書の追記文ができます。注意が必要な差には印がつきます。登録不要で、入力内容は外部に送信されません。"),
 }
 
 def bottom_cta(theme):
     if theme not in PACKS:
-        return packs_section("bottom", "人を雇っている会社は、こちらの義務も", "2026年10月1日から、カスハラ対策と、パート・有期の人への待遇差の説明の明示が必要になりました。")
+        return packs_section("bottom", "人を雇っている会社は、こちらの義務も", "2026年10月1日から、カスハラ対策、求職者等へのセクハラ防止、パート・有期の人への待遇差の説明の明示が必要になりました。")
     href, btn, h, t = FREE[theme]; p = PACKS[theme]
     return f"""<section class="band endcta"><div class="in"><div class="efree"><div><h2>{h}</h2><p>{t}</p></div><a class="btn" href="{href}" data-cta="bottom-free">{btn}</a></div><div class="one">{pack_card(theme, 'bottom', 'h2')}</div></div></section>"""
 

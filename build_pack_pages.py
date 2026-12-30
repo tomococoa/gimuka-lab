@@ -1,4 +1,4 @@
-"""書類パックの紹介ページ(pack.html / pack-taigu.html)の本文。build.py から読み込まれる。"""
+"""書類パックの紹介ページ(pack.html / pack-taigu.html / pack-sekuhara.html)の本文。build.py から読み込まれる。"""
 import build_ui as ui
 
 def gallery(keys, main):
@@ -88,3 +88,26 @@ TAIGU = crumb("待遇差の説明 実務パック") + '<section class="in produc
  ("点検シートで、違法かどうか分かりますか?", "分かりません。判定は、どの待遇から確認するとよいかの目安です。待遇差が適法か違法かを判断するものではないため、迷うものは都道府県労働局や社会保険労務士・弁護士にご相談ください。")] + COMMON_FAQ) + """
 <div class="in narrow"><p class="note">※ 収録書類はひな形で、記入例は架空の会社のものです。自社の事実に合わせた修正が必要です。2026年12月時点の法令・指針をもとに作成しています。法的な助言や、行政対応・紛争の結果を保証するものではありません。購入・決済はBOOTH(pixiv)上で行われます。</p></div>
 """ + buyend("part") + other("kasuhara")
+
+SEKUHARA = crumb("求職者等セクハラ防止 規程・周知文パック") + '<section class="in product">' + gallery([("s-notice", "求職者へのお知らせ文例集(Word)"), ("s-ledger", "相談記録票(Excel)"), ("s-slide", "面接官・リクルーター研修スライド(PowerPoint)")], "s-rule") + buybox("sekuhara", "求職者等セクハラ防止 規程・周知文パック", "2026年10月の義務化に対応", "面接、説明会、インターン、OB・OG訪問での就活生・応募者へのセクハラを防ぐための書類一式です。指針(令和8年厚生労働省告示第52号)の措置に沿って並べています。") + """</section>
+<section class="band tint"><div class="in"><h2 class="big">作る手間が、直す手間に変わります</h2>
+<div class="swap">
+<div><p>面接やOB・OG訪問のルールを、何を決めればよいか調べながら書く</p><b>時間・場所・体制・連絡手段の表に、自社の決まりを入れる</b></div>
+<div><p>採用ページや面接案内に載せる文を、一から考える</p><b>5種類の文例から選び、窓口の連絡先を入れて貼り付ける</b></div>
+<div><p>面接官ごとに「聞いてはいけないこと」の理解がばらばら</p><b>研修スライド9枚と理解度テストで、全員にそろえて伝える</b></div>
+</div></div></section>
+<section class="in sect"><h2 class="big">収録内容(全12ファイル)</h2>
+<div class="scroll"><table class="clean"><tr><th>フォルダ</th><th>入っている書類</th><th>形式</th></tr>
+<tr><td><b>00 進め方</b></td><td>進め方ガイド(指針の措置と書類の対応表、整える順番)、はじめにお読みください</td><td><span class="ft w">Word</span></td></tr>
+<tr><td><b>01 方針・規程</b></td><td>基本方針、就業規則・ハラスメント防止規程の追記条文例(2パターン)</td><td><span class="ft w">Word</span></td></tr>
+<tr><td><b>02 採用活動のルール</b></td><td>社員の行動ルール、求職者向けお知らせ文例5種(採用ページ・案内メール・インターン初日・OB/OG訪問・大学キャリアセンター向け)、OB・OG訪問の届出書・実施報告書</td><td><span class="ft w">Word</span></td></tr>
+<tr><td><b>03 相談対応</b></td><td>窓口対応マニュアル、相談記録票・相談台帳・措置の実施記録</td><td><span class="ft w">Word</span> <span class="ft x">Excel</span></td></tr>
+<tr><td><b>04 周知・研修</b></td><td>社内周知文、面接官・リクルーター研修スライド9枚(発表者メモつき)、理解度テスト(解答付き)</td><td><span class="ft p">PowerPoint</span> <span class="ft w">Word</span></td></tr></table></div></section>
+<section class="band tint"><div class="in narrow"><h2 class="big">無料で手に入るものとの違い</h2>
+<p>このサイトの<a href="kyushokusha-sekuhara.html">解説ページ</a>では、指針の11項目と、自社の対応状況を確かめるセルフチェックを無料で公開しています。厚生労働省の「あかるい職場応援団」にも資料があります。</p>
+<p>パックは、決めたルールを社員と求職者に知らせる文書、相談を受けたときの記録、面接官への研修までを、Word・Excel・PowerPointのひな形にしたものです。採用活動が年に数回で、既存のハラスメント規程に一文を足せば済む場合は、無料の情報で足りることがあります。</p>
+<p><a class="btn ghost" href="kyushokusha-sekuhara.html#s5" data-cta="pack-free">先に無料のチェックを試す</a></p></div></section>
+""" + faq([("カスハラ対策のパックと重なりますか?", "別の義務を対象にしています。相談窓口は一つにまとめてもかまわないため、カスハラ対策の窓口と同じ担当者を書いて使えます。"),
+ ("ルールの時間帯や人数は、法律で決まっていますか?", "決まっていません。指針は、ルールを事前に決めて周知することを求めています。収録の表は例なので、自社の採用活動に合わせて決めてください。")] + COMMON_FAQ) + """
+<div class="in narrow"><p class="note">※ 収録書類はひな形です。自社の実態に合わせた修正が必要です。2026年12月時点の法令・指針をもとに作成しています。法的な助言や、行政対応・紛争の結果を保証するものではありません。必要に応じて都道府県労働局 雇用環境・均等部(室)、社会保険労務士・弁護士にご確認ください。購入・決済はBOOTH(pixiv)上で行われます。</p></div>
+""" + buyend("sekuhara") + other("kasuhara")
